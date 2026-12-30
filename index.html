@@ -118,11 +118,11 @@ footer{text-align:center;padding:20px}
 let language="Spanish";
 let currentGame="match";
 let index=0;
-let xp=0;
-let coins=0;
+let xp=Number(localStorage.getItem("lingoXP")) || 0;
+let coins=Number(localStorage.getItem("lingoCoins")) || 0;
 let lives=5;
 let score=0;
-let level=1;
+let level=Number(localStorage.getItem("lingoLevel")) || 1;
 let timer=30;
 let clock=null;
 let locked=false;
