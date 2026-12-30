@@ -1,57 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LingoWorld</title>
+
 <style>
 body {
+  margin: 0;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #5b6cff, #8e44ad);
-  color: white;
-  text-align: center;
-  padding: 30px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: #333;
 }
-h1 { font-size: 40px; }
+header {
+  text-align: center;
+  color: white;
+  padding: 25px 10px;
+}
 .card {
   background: white;
-  color: #333;
+  margin: 15px;
   padding: 20px;
   border-radius: 20px;
-  margin: 20px auto;
-  max-width: 400px;
 }
 button {
-  padding: 15px;
-  margin: 8px;
-  border: none;
-  border-radius: 12px;
-  background: #5b6cff;
+  background: #6a11cb;
   color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {
+  background: #2575fc;
+}
+#question {
+  font-size: 24px;
+  font-weight: bold;
+}
+#result {
   font-size: 18px;
+  color: green;
 }
 </style>
 </head>
+
 <body>
+
+<header>
 <h1>🌍 LingoWorld</h1>
 <p>Learn Languages. Explore the World.</p>
+</header>
 
 <div class="card">
 <h2>Choose Your Language</h2>
-<button onclick="learn('English')">English</button>
-<button onclick="learn('Spanish')">Spanish</button>
-<button onclick="learn('French')">French</button>
-<button onclick="learn('Hindi')">Hindi</button>
-<h3 id="message">Welcome to LingoWorld!</h3>
+<button onclick="start('Spanish')">🇪🇸 Spanish</button>
+<button onclick="start('French')">🇫🇷 French</button>
+<button onclick="start('Hindi')">🇮🇳 Hindi</button>
+<button onclick="start('English')">🇬🇧 English</button>
+</div>
+
+<div class="card">
+<h2 id="lessonTitle">Your Lesson</h2>
+<p id="question">Choose a language to begin!</p>
+<div id="answers"></div>
+<p id="result"></p>
+<p>⭐ XP: <span id="xp">0</span></p>
+<button onclick="nextQuestion()">Next Lesson ➜</button>
 </div>
 
 <script>
-function learn(language) {
- document.getElementById("message").innerText =
- "Welcome! Let's learn " + language + " 🌟";
+let language = "Spanish";
+let index = 0;
+let xp = 0;
+let questions = [];
+
+const lessons = {
+Spanish: [
+["Hello","Hola","Bonjour","Hola"],
+["Thank you","Gracias","Merci","Gracias"],
+["Goodbye","Adiós","Au revoir","Adiós"]
+],
+French: [
+["Hello","Bonjour","Hola","Bonjour"],
+["Thank you","Merci","Gracias","Merci"],
+["Goodbye","Au revoir","Adiós","Au revoir"]
+],
+Hindi: [
+["Hello","Namaste","Hola","Namaste"],
+["Thank you","Dhanyavaad","Merci","Dhanyavaad"],
+["Goodbye","Alvida","Bonjour","Alvida"]
+],
+English: [
+["नमस्ते","Hello","Goodbye","Hello"],
+["धन्यवाद","Thank you","Sorry","Thank you"],
+["अलविदा","Goodbye","Hello","Goodbye"]
+]
+};
+
+function start(lang) {
+ language = lang;
+ index = 0;
+ questions = lessons[lang];
+ document.getElementById("lessonTitle").innerText = lang + " Lesson";
+ showQuestion();
+}
+
+function showQuestion() {
+ let q = questions[index % questions.length];
+ document.getElementById("question").innerText =
+ "Translate: " + q[0];
+
+ document.getElementById("result").innerText = "";
+ document.getElementById("answers").innerHTML = "";
+
+ let options = [q[1], q[2], "Good morning"];
+ options.sort(() => Math.random() - 0.5);
+
+ options.forEach(answer => {
+  let btn = document.createElement("button");
+  btn.innerText = answer;
+  btn.onclick = () => check(answer, q[3]);
+  document.getElementById("answers").appendChild(btn);
+ });
+}
+
+function check(answer, correct) {
+ if(answer === correct) {
+  document.getElementById("result").innerText =
+   "🎉 Correct! Great job!";
+  xp += 10;
+  document.getElementById("xp").innerText = xp;
+ } else {
+  document.getElementById("result").innerText =
+   "Try again! Keep learning.";
+ }
+}
+
+function nextQuestion() {
+ index++;
+ showQuestion();
 }
 </script>
+
 </body>
 </html>
-
