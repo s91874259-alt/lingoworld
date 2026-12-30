@@ -1,49 +1,54 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LingoWorld</title>
+<title>LingoWorld - Learn by Playing</title>
 
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #6a11cb, #2575fc);
-  color: #333;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#20115e,#5333c9,#168cff);
+ color:#fff;min-height:100vh
 }
-header {
-  text-align: center;
-  color: white;
-  padding: 25px 10px;
+header{text-align:center;padding:25px 10px}
+header h1{font-size:36px;margin:5px}
+header p{font-size:17px}
+.stats{
+ display:flex;justify-content:space-around;
+ background:#ffffff20;padding:15px;
+ margin:10px;border-radius:18px;font-weight:bold
 }
-.card {
-  background: white;
-  margin: 15px;
-  padding: 20px;
-  border-radius: 20px;
+.card{
+ background:white;color:#29204f;
+ margin:15px;padding:20px;
+ border-radius:22px;box-shadow:0 5px 20px #0002
 }
-button {
-  background: #6a11cb;
-  color: white;
-  border: none;
-  padding: 14px;
-  border-radius: 12px;
-  margin: 5px;
-  font-size: 16px;
-  cursor: pointer;
+h2{margin-top:5px}
+button{
+ border:0;border-radius:14px;padding:14px;
+ margin:5px;background:#6b46e5;color:white;
+ font-size:16px;font-weight:bold;cursor:pointer
 }
-button:hover {
-  background: #2575fc;
+button:hover{transform:scale(1.03)}
+.game{
+ background:linear-gradient(135deg,#ffb347,#ff5e62);
+ color:white
 }
-#question {
-  font-size: 24px;
-  font-weight: bold;
+.game button{background:#fff;color:#5b2bbd}
+#answers button{width:90%;max-width:350px}
+#message{font-size:19px;font-weight:bold;min-height:25px}
+#question{font-size:25px;font-weight:bold}
+#timer{font-size:24px;color:#e74c3c;font-weight:bold}
+.small{font-size:14px;color:#777}
+.hidden{display:none}
+.progress{
+ height:12px;background:#ddd;border-radius:10px;overflow:hidden
 }
-#result {
-  font-size: 18px;
-  color: green;
-}
+#bar{height:100%;width:0;background:#35c77b}
+footer{text-align:center;padding:20px}
 </style>
 </head>
 
@@ -51,99 +56,287 @@ button:hover {
 
 <header>
 <h1>🌍 LingoWorld</h1>
-<p>Learn Languages. Explore the World.</p>
+<p>Learn Languages. Play Games. Explore the World!</p>
 </header>
 
-<div class="card">
-<h2>Choose Your Language</h2>
-<button onclick="start('Spanish')">🇪🇸 Spanish</button>
-<button onclick="start('French')">🇫🇷 French</button>
-<button onclick="start('Hindi')">🇮🇳 Hindi</button>
-<button onclick="start('English')">🇬🇧 English</button>
+<div class="stats">
+<div>⭐ XP <span id="xp">0</span></div>
+<div>🪙 Coins <span id="coins">0</span></div>
+<div>❤️ Lives <span id="lives">5</span></div>
 </div>
 
 <div class="card">
-<h2 id="lessonTitle">Your Lesson</h2>
-<p id="question">Choose a language to begin!</p>
-<div id="answers"></div>
-<p id="result"></p>
-<p>⭐ XP: <span id="xp">0</span></p>
-<button onclick="nextQuestion()">Next Lesson ➜</button>
+<h2>🌎 Choose Your Language</h2>
+<button onclick="choose('Spanish')">🇪🇸 Spanish</button>
+<button onclick="choose('French')">🇫🇷 French</button>
+<button onclick="choose('Hindi')">🇮🇳 Hindi</button>
+<button onclick="choose('English')">🇬🇧 English</button>
+<p id="lang">Current language: Spanish</p>
 </div>
+
+<div class="card">
+<h2>🎮 Choose Your Game</h2>
+
+<button onclick="start('match')">🧩 Word Match</button>
+<button onclick="start('adventure')">🗺️ Adventure</button>
+<button onclick="start('treasure')">💎 Mystery Treasure</button>
+<button onclick="start('race')">🏁 Word Race</button>
+
+<p class="small">Choose a game and start learning!</p>
+</div>
+
+<div class="card">
+<h2 id="gameTitle">🎮 Your Game</h2>
+<p id="level">Level 1</p>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<p id="timer"></p>
+<p id="question">Choose a game above to begin!</p>
+
+<div id="answers"></div>
+<p id="message"></p>
+
+<button onclick="next()">➡️ Next Question</button>
+<button onclick="start(currentGame)">🔄 Restart Game</button>
+</div>
+
+<div class="card">
+<h2>🏆 Your Achievements</h2>
+<p id="achievement">Begin your first game to earn rewards!</p>
+<p>🌟 Keep playing to unlock more levels!</p>
+</div>
+
+<footer>
+🌍 LingoWorld — Learn something new every day!
+</footer>
 
 <script>
-let language = "Spanish";
-let index = 0;
-let xp = 0;
-let questions = [];
 
-const lessons = {
-Spanish: [
-["Hello","Hola","Bonjour","Hola"],
-["Thank you","Gracias","Merci","Gracias"],
-["Goodbye","Adiós","Au revoir","Adiós"]
+let language="Spanish";
+let currentGame="match";
+let index=0;
+let xp=0;
+let coins=0;
+let lives=5;
+let score=0;
+let level=1;
+let timer=30;
+let clock=null;
+let locked=false;
+
+const words={
+Spanish:[
+["Hello","Hola","Adiós"],
+["Thank you","Gracias","Por favor"],
+["Goodbye","Adiós","Hola"],
+["Water","Agua","Leche"],
+["Friend","Amigo","Enemigo"],
+["Book","Libro","Mesa"],
+["House","Casa","Escuela"],
+["Love","Amor","Odio"],
+["Food","Comida","Agua"],
+["Good morning","Buenos días","Buenas noches"]
 ],
-French: [
-["Hello","Bonjour","Hola","Bonjour"],
-["Thank you","Merci","Gracias","Merci"],
-["Goodbye","Au revoir","Adiós","Au revoir"]
+French:[
+["Hello","Bonjour","Au revoir"],
+["Thank you","Merci","Pardon"],
+["Goodbye","Au revoir","Bonjour"],
+["Water","Eau","Lait"],
+["Friend","Ami","Ennemi"],
+["Book","Livre","Table"],
+["House","Maison","École"],
+["Love","Amour","Haine"],
+["Food","Nourriture","Eau"],
+["Good morning","Bonjour","Bonne nuit"]
 ],
-Hindi: [
-["Hello","Namaste","Hola","Namaste"],
-["Thank you","Dhanyavaad","Merci","Dhanyavaad"],
-["Goodbye","Alvida","Bonjour","Alvida"]
+Hindi:[
+["Hello","Namaste","Alvida"],
+["Thank you","Dhanyavaad","Namaste"],
+["Goodbye","Alvida","Namaste"],
+["Water","Paani","Doodh"],
+["Friend","Dost","Dushman"],
+["Book","Kitaab","Mez"],
+["House","Ghar","School"],
+["Love","Pyaar","Nafrat"],
+["Food","Khaana","Paani"],
+["Good morning","Suprabhat","Shubh ratri"]
 ],
-English: [
-["नमस्ते","Hello","Goodbye","Hello"],
-["धन्यवाद","Thank you","Sorry","Thank you"],
-["अलविदा","Goodbye","Hello","Goodbye"]
+English:[
+["नमस्ते","Hello","Goodbye"],
+["धन्यवाद","Thank you","Sorry"],
+["अलविदा","Goodbye","Hello"],
+["पानी","Water","Milk"],
+["दोस्त","Friend","Enemy"],
+["किताब","Book","Table"],
+["घर","House","School"],
+["प्यार","Love","Hate"],
+["खाना","Food","Water"],
+["सुप्रभात","Good morning","Good night"]
 ]
 };
 
-function start(lang) {
- language = lang;
- index = 0;
- questions = lessons[lang];
- document.getElementById("lessonTitle").innerText = lang + " Lesson";
- showQuestion();
+function choose(lang){
+ language=lang;
+ document.getElementById("lang").innerText=
+ "Current language: "+lang;
 }
 
-function showQuestion() {
- let q = questions[index % questions.length];
- document.getElementById("question").innerText =
- "Translate: " + q[0];
+function start(game){
+ currentGame=game;
+ index=0;
+ score=0;
+ lives=5;
+ level=1;
+ timer=30;
+ locked=false;
 
- document.getElementById("result").innerText = "";
- document.getElementById("answers").innerHTML = "";
+ clearInterval(clock);
 
- let options = [q[1], q[2], "Good morning"];
- options.sort(() => Math.random() - 0.5);
+ document.getElementById("lives").innerText=lives;
 
- options.forEach(answer => {
-  let btn = document.createElement("button");
-  btn.innerText = answer;
-  btn.onclick = () => check(answer, q[3]);
+ const names={
+ match:"🧩 Word Match",
+ adventure:"🗺️ Language Adventure",
+ treasure:"💎 Mystery Treasure",
+ race:"🏁 Word Race"
+ };
+
+ document.getElementById("gameTitle").innerText=names[game];
+
+ if(game==="race"){
+  clock=setInterval(()=>{
+   timer--;
+   document.getElementById("timer").innerText=
+   "⏳ Time: "+timer+" seconds";
+   if(timer<=0){
+    clearInterval(clock);
+    document.getElementById("question").innerText=
+    "🏁 Race finished!";
+    document.getElementById("answers").innerHTML="";
+    document.getElementById("message").innerText=
+    "You earned "+score+" points!";
+   }
+  },1000);
+ }else{
+  document.getElementById("timer").innerText="";
+ }
+
+ show();
+}
+
+function show(){
+ locked=false;
+
+ if(index>=words[language].length){
+  level++;
+  index=0;
+  document.getElementById("achievement").innerText=
+  "🎉 Level completed! You unlocked Level "+level;
+ }
+
+ document.getElementById("level").innerText=
+ "🏆 Level "+level;
+
+ document.getElementById("bar").style.width=
+ (index/words[language].length*100)+"%";
+
+ let q=words[language][index];
+
+ let title=q[0];
+
+ if(currentGame==="adventure"){
+  title="🗺️ Adventure Challenge: "+q[0];
+ }
+ if(currentGame==="treasure"){
+  title="💎 Solve the clue to find treasure: "+q[0];
+ }
+ if(currentGame==="race"){
+  title="🏁 Quick! Translate: "+q[0];
+ }
+
+ document.getElementById("question").innerText=title;
+ document.getElementById("message").innerText="";
+ document.getElementById("answers").innerHTML="";
+
+ let choices=[q[1],q[2]];
+
+ if(language==="English"){
+  choices.push("Welcome");
+ }else{
+  choices.push("Good morning");
+ }
+
+ choices.sort(()=>Math.random()-0.5);
+
+ choices.forEach(answer=>{
+  let btn=document.createElement("button");
+  btn.innerText=answer;
+  btn.onclick=()=>check(answer,q[1]);
   document.getElementById("answers").appendChild(btn);
  });
 }
 
-function check(answer, correct) {
- if(answer === correct) {
-  document.getElementById("result").innerText =
-   "🎉 Correct! Great job!";
-  xp += 10;
-  document.getElementById("xp").innerText = xp;
- } else {
-  document.getElementById("result").innerText =
-   "Try again! Keep learning.";
+function check(answer,correct){
+ if(locked)return;
+
+ if(currentGame==="race"&&timer<=0)return;
+
+ if(answer===correct){
+  locked=true;
+  xp+=10;
+  coins+=5;
+  score+=10;
+
+  document.getElementById("xp").innerText=xp;
+  document.getElementById("coins").innerText=coins;
+
+  let reward="🎉 Correct! +10 XP +5 Coins!";
+
+  if(currentGame==="adventure"){
+   reward="🗺️ Great! You moved forward on your adventure!";
+  }
+
+  if(currentGame==="treasure"){
+   reward="💎 Treasure unlocked! +10 XP +5 Coins!";
+  }
+
+  if(currentGame==="race"){
+   reward="🏁 Great speed! +10 XP!";
+  }
+
+  document.getElementById("message").innerText=reward;
+  document.getElementById("achievement").innerText=
+  "🏅 You earned "+score+" points in this game!";
+ }else{
+  lives--;
+  document.getElementById("lives").innerText=lives;
+  document.getElementById("message").innerText=
+  "❌ Not quite! Try the next question.";
+
+  if(lives<=0){
+   document.getElementById("message").innerText=
+   "❤️ Out of lives! Restart the game to play again.";
+   locked=true;
+  }
  }
 }
 
-function nextQuestion() {
- index++;
- showQuestion();
-}
-</script>
+function next(){
+ if(lives<=0){
+  document.getElementById("message").innerText=
+  "Restart the game to get more lives!";
+  return;
+ }
 
+ if(currentGame==="race"&&timer<=0)return;
+
+ index++;
+ show();
+}
+
+</script>
 </body>
 </html>
