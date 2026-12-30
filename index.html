@@ -1,1 +1,57 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingoWorld</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #5b6cff, #8e44ad);
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+h1 { font-size: 40px; }
+.card {
+  background: white;
+  color: #333;
+  padding: 20px;
+  border-radius: 20px;
+  margin: 20px auto;
+  max-width: 400px;
+}
+button {
+  padding: 15px;
+  margin: 8px;
+  border: none;
+  border-radius: 12px;
+  background: #5b6cff;
+  color: white;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+<h1>🌍 LingoWorld</h1>
+<p>Learn Languages. Explore the World.</p>
+
+<div class="card">
+<h2>Choose Your Language</h2>
+<button onclick="learn('English')">English</button>
+<button onclick="learn('Spanish')">Spanish</button>
+<button onclick="learn('French')">French</button>
+<button onclick="learn('Hindi')">Hindi</button>
+<h3 id="message">Welcome to LingoWorld!</h3>
+</div>
+
+<script>
+function learn(language) {
+ document.getElementById("message").innerText =
+ "Welcome! Let's learn " + language + " 🌟";
+}
+</script>
+</body>
+</html>
+
