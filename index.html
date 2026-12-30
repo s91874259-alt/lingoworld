@@ -1,3 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b36">
+
+<title>Owl App</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5fb;
+  color: #17233c;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: 22px;
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.panel {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 28px 22px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 8px 30px #00000012;
+}
+
+.logo {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+h1 {
+  font-size: 27px;
+}
+
+p {
+  color: #68738a;
+  line-height: 1.5;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #cbd3e1;
+  border-radius: 11px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 11px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: #193c78;
+  color: white;
+}
+
+.secondary {
+  background: #edf1f8;
+  color: #193c78;
+}
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #101b36;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .5s;
+}
+
+#splash img {
+  width: 165px;
+  height: 165px;
+  object-fit: contain;
+}
+
+#home {
+  display: none;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.content {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 25px;
+}
+
+.setting {
+  padding: 12px 0;
+  border-bottom: 1px solid #e8ebf1;
+  text-align: left;
+}
+
+.small {
+  font-size: 13px;
+}
+
+#settings {
+  display: none;
+  min-height: 100vh;
+  padding: 22px;
+  justify-content: center;
+  align-items: center;
+}
+
+#settings .panel {
+  text-align: left;
+}
+
+#settings h1 {
+  text-align: center;
+}
+
+#settings .logo {
+  display: block;
+  margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+
+<div id="splash">
+  <img src="logo.png" alt="Owl Logo">
+  <h2>Owl App</h2>
+  <p style="color:white">Welcome to your journey!</p>
+</div>
+
+
+<!-- FIRST TIME NAME SCREEN -->
+
+<section class="screen" id="nameScreen">
+  <div class="panel">
+
+    <img src="logo.png" class="logo" alt="Owl Logo">
+
+    <h1>Welcome! 👋</h1>
+
+    <p>What should we call you?</p>
+
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Enter your name"
+      maxlength="40"
+    >
+
+    <button class="primary" onclick="saveName()">
+      Continue
+    </button>
+
+  </div>
+</section>
+
+
+<!-- NOTIFICATION CHOICE -->
+
+<section class="screen" id="notificationScreen">
+  <div class="panel">
+
+    <img src="logo.png" class="logo" alt="Owl Logo">
+
+    <h1>Daily Reminders 🔔</h1>
+
+    <p>
+      Would you like to receive daily reminders
+      from Owl App?
+    </p>
+
+    <button class="primary" onclick="enableNotifications()">
+      Turn On Notifications
+    </button>
+
+    <button class="secondary" onclick="skipNotifications()">
+      No Thanks
+    </button>
+
+    <p class="small">
+      You can change this later in Settings.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- MAIN HOME PAGE -->
+
+<main id="home">
+
+  <div class="header">
+    <img src="logo.png" alt="Owl Logo">
+    <h2>Owl App</h2>
+  </div>
+
+  <div class="content">
+
+    <h1 id="greeting">Welcome!</h1>
+
+    <p>Welcome to your Owl App homepage.</p>
+
+    <!-- ADD YOUR EXISTING WEBSITE CONTENT HERE -->
+
+    <button class="primary" onclick="openSettings()">
+      ⚙️ Settings
+    </button>
+
+  </div>
+
+</main>
+
+
+<!-- SETTINGS PAGE -->
+
+<section id="settings">
+
+  <div class="panel">
+
+    <img src="logo.png" class="logo" alt="Owl Logo">
+
+    <h1>Settings ⚙️</h1>
+
+    <div class="setting">
+
+      <h3>Your Name</h3>
+
+      <input
+        type="text"
+        id="editName"
+        placeholder="Your name"
+        maxlength="40"
+      >
+
+      <button class="primary" onclick="updateName()">
+        Save Name
+      </button>
+
+    </div>
+
+    <div class="setting">
+
+      <h3>Daily Reminder 🔔</h3>
+
+      <p class="small">
+        Choose the time for your daily reminder.
+      </p>
+
+      <input type="time" id="reminderTime"
+        value="09:00">
+
+      <button class="primary" onclick="saveReminderTime()">
+        Save Reminder Time
+      </button>
+
+    </div>
+
+    <div class="setting">
+
+      <h3>Notifications</h3>
+
+      <p id="notificationStatus">
+        Notifications are currently off.
+      </p>
+
+      <button class="primary" onclick="enableNotifications()">
+        Turn On Notifications
+      </button>
+
+      <button class="secondary" onclick="turnOffNotifications()">
+        Turn Off Notifications
+      </button>
+
+    </div>
+
+    <button class="secondary" onclick="closeSettings()">
+      ← Back to Home
+    </button>
+
+  </div>
+
+</section>
+
+
+<script>
+
+// GET SAVED DATA
+
+function getSaved(key, fallback = "") {
+  return localStorage.getItem(key) || fallback;
+}
+
+
+// SHOW SCREEN
+
+function showScreen(id) {
+
+  document.querySelectorAll(".screen").forEach(el => {
+    el.style.display = "none";
+  });
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("settings").style.display = "none";
+
+  if (id === "home") {
+    document.getElementById("home").style.display = "block";
+  } else if (id === "settings") {
+    document.getElementById("settings").style.display = "flex";
+  } else {
+    document.getElementById(id).style.display = "flex";
+  }
+
+}
+
+
+// APP START
+
+window.addEventListener("load", () => {
+
+  setTimeout(() => {
+
+    const splash = document.getElementById("splash");
+
+    splash.style.opacity = "0";
+
+    setTimeout(() => {
+
+      splash.style.display = "none";
+
+      if (getSaved("setupCompleted") === "yes") {
+        openHome();
+      } else {
+        showScreen("nameScreen");
+      }
+
+    }, 500);
+
+  }, 2000);
+
+});
+
+
+// SAVE NAME
+
+function saveName() {
+
+  const name = document.getElementById("nameInput")
+    .value.trim();
+
+  if (!name) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+
+  showScreen("notificationScreen");
+
+}
+
+
+// NOTIFICATION PERMISSION
+
+async function enableNotifications() {
+
+  if (!("Notification" in window)) {
+
+    alert("Notifications are not supported in this browser.");
+
+    localStorage.setItem("notificationPreference", "off");
+
+    finishSetup();
+    return;
+
+  }
+
+  try {
+
+    const permission =
+      await Notification.requestPermission();
+
+    if (permission === "granted") {
+
+      localStorage.setItem("notificationPreference", "on");
+
+      alert("Notifications enabled!");
+
+    } else {
+
+      localStorage.setItem("notificationPreference", "off");
+
+      alert("Notification permission was not granted.");
+
+    }
+
+  } catch (error) {
+
+    localStorage.setItem("notificationPreference", "off");
+
+    alert("Could not enable notifications.");
+
+  }
+
+  finishSetup();
+
+}
+
+
+// SKIP NOTIFICATIONS
+
+function skipNotifications() {
+
+  localStorage.setItem("notificationPreference", "off");
+
+  finishSetup();
+
+}
+
+
+// FINISH SETUP
+
+function finishSetup() {
+
+  localStorage.setItem("setupCompleted", "yes");
+
+  openHome();
+
+}
+
+
+// HOME PAGE
+
+function openHome() {
+
+  const name = getSaved("userName", "Friend");
+
+  document.getElementById("greeting").textContent =
+    "Welcome, " + name + "! 👋";
+
+  showScreen("home");
+
+}
+
+
+// OPEN SETTINGS
+
+function openSettings() {
+
+  document.getElementById("editName").value =
+    getSaved("userName");
+
+  document.getElementById("reminderTime").value =
+    getSaved("reminderTime", "09:00");
+
+  updateNotificationStatus();
+
+  showScreen("settings");
+
+}
+
+
+// CLOSE SETTINGS
+
+function closeSettings() {
+  openHome();
+}
+
+
+// UPDATE NAME
+
+function updateName() {
+
+  const name = document.getElementById("editName")
+    .value.trim();
+
+  if (!name) {
+    alert("Please enter a name.");
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+
+  alert("Name updated successfully!");
+
+  openHome();
+
+}
+
+
+// SAVE REMINDER TIME
+
+function saveReminderTime() {
+
+  const time = document.getElementById("reminderTime").value;
+
+  if (!time) {
+    alert("Please select a reminder time.");
+    return;
+  }
+
+  localStorage.setItem("reminderTime", time);
+
+  // Reset daily reminder tracking for the new time.
+  localStorage.removeItem("lastReminderDate");
+
+  alert("Reminder time saved!");
+
+}
+
+
+// TURN OFF NOTIFICATIONS
+
+function turnOffNotifications() {
+
+  localStorage.setItem("notificationPreference", "off");
+
+  updateNotificationStatus();
+
+  alert("Notifications turned off.");
+
+}
+
+
+// UPDATE STATUS
+
+function updateNotificationStatus() {
+
+  const status = getSaved("notificationPreference", "off");
+
+  document.getElementById("notificationStatus").textContent =
+    status === "on"
+      ? "Notifications are turned on."
+      : "Notifications are turned off.";
+
+}
+
+
+// DAILY REMINDER CHECK
+
+function checkDailyReminder() {
+
+  if (getSaved("notificationPreference") !== "on") {
+    return;
+  }
+
+  if (!("Notification" in window) ||
+      Notification.permission !== "granted") {
+    return;
+  }
+
+  const reminderTime = getSaved("reminderTime", "09:00");
+
+  const now = new Date();
+
+  const currentTime =
+    String(now.getHours()).padStart(2, "0") +
+    ":" +
+    String(now.getMinutes()).padStart(2, "0");
+
+  const today = now.toLocaleDateString();
+
+  if (
+    currentTime === reminderTime &&
+    getSaved("lastReminderDate") !== today
+  ) {
+
+    new Notification("Owl App 🦉", {
+      body: "Your daily reminder is here!"
+    });
+
+    localStorage.setItem("lastReminderDate", today);
+
+  }
+
+}
+
+
+// CHECK EVERY MINUTE WHILE PAGE IS OPEN
+
+setInterval(checkDailyReminder, 15000);
+
+</script>
+
+</body>
+</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
