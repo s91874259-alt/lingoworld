@@ -4,440 +4,915 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LearnNest</title>
+<meta name="theme-color" content="#7556c9">
+<title>LearnNest 🦉</title>
 
 <style>
+:root{
+ --primary:#7655c9;
+ --secondary:#a68de8;
+ --bg:#f7f5ff;
+ --card:#fff;
+ --text:#29243a;
+ --muted:#777187;
+ --border:#e9e3f5;
+ --green:#35a879;
+ --red:#dc5968;
+}
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;
- background:linear-gradient(135deg,#101b3d,#273b70);
- color:#fff;min-height:100vh;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
 }
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
 header{
- display:flex;align-items:center;justify-content:space-between;
- padding:14px 18px;background:#101a36;
- position:sticky;top:0;z-index:5;
+ background:linear-gradient(135deg,#7050bd,#ad91ec);
+ color:white;padding:20px;
+ border-radius:0 0 25px 25px;
 }
-header h2{margin:0;color:#ffd36a}
-.logo{width:75px;height:75px;object-fit:contain}
-button,select,input,textarea{
- font:inherit;border:0;border-radius:12px;padding:12px;
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.owl{
+ width:57px;height:57px;border-radius:50%;
+ background:white;display:grid;place-items:center;
+ font-size:36px;
 }
-button{
- background:#ffd36a;color:#17213f;font-weight:bold;
- cursor:pointer;margin:5px;
+header h2{margin:0}
+header p{margin-bottom:0}
+main{padding:17px;max-width:850px;margin:auto}
+.card{
+ background:var(--card);padding:17px;
+ border-radius:17px;margin-bottom:15px;
+ border:1px solid var(--border);
+ box-shadow:0 3px 12px #34205208;
 }
-button.secondary{background:#344a7d;color:white}
-button.danger{background:#e87979;color:#fff}
-button:disabled{opacity:.5}
-input,select,textarea{
- background:#fff;color:#17213f;width:100%;margin:6px 0;
+h2,h3{margin-top:5px}
+input,textarea,select{
+ width:100%;padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;background:white;
+ margin:7px 0;color:var(--text);
 }
-textarea{min-height:90px}
-.screen{display:none;padding:20px;max-width:850px;margin:auto}
-.screen.active{display:block}
-.panel{
- background:#1d2c55;border:1px solid #52648e;
- border-radius:20px;padding:20px;margin:15px 0;
+textarea{min-height:90px;resize:vertical}
+.btn{
+ border:0;background:var(--primary);color:white;
+ padding:11px 16px;border-radius:10px;margin:5px 3px 5px 0;
 }
-.center{text-align:center}
-h1,h2,h3{color:#ffd36a}
+.btn.light{background:#eee8fc;color:#563c9e}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
 .grid{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;margin-top:18px;
+ gap:12px;
 }
 .tile{
- background:#263b70;border:1px solid #7183ad;
- border-radius:17px;padding:18px 8px;
- text-align:center;min-height:100px;
- cursor:pointer;
+ background:white;border:1px solid var(--border);
+ padding:19px 8px;border-radius:15px;
+ text-align:center;color:var(--text);
 }
-.tile span{display:block;font-size:28px;margin-bottom:8px}
-.tile strong{font-size:15px}
-.small{font-size:13px;color:#d5def4}
-.hidden{display:none!important}
+.tile span{font-size:29px;display:block;margin-bottom:9px}
+.tile b{font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.item{
+ border:1px solid var(--border);
+ padding:12px;border-radius:11px;margin:9px 0;
+ overflow-wrap:anywhere;
+}
+.center{text-align:center}
 .progress{
- background:#101a36;border-radius:20px;height:12px;overflow:hidden;
+ height:10px;background:#eee8fc;
+ border-radius:20px;overflow:hidden;
 }
-.progress div{height:100%;background:#ffd36a;width:0%}
+.progress div{height:100%;background:var(--green);width:0}
+nav{
+ position:sticky;bottom:0;background:white;
+ border-top:1px solid var(--border);
+ display:flex;justify-content:space-around;
+ padding:9px 2px;z-index:5;
+}
+nav button{
+ border:0;background:none;color:var(--primary);
+ font-size:12px;padding:5px;
+}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+#toast{
+ position:fixed;bottom:75px;left:50%;
+ transform:translateX(-50%);
+ background:#29243a;color:white;
+ padding:12px 18px;border-radius:12px;
+ display:none;z-index:10;max-width:90%;
+ text-align:center;
+}
 .answer{
- display:block;width:100%;margin:9px 0;
- background:#344a7d;color:white;text-align:left;
+ display:block;width:100%;text-align:left;
+ background:#f1edfc;color:var(--text);
+ border:1px solid var(--border);
+ border-radius:10px;padding:13px;margin:8px 0;
 }
-.answer.correct{background:#268b68}
-.answer.wrong{background:#b64d5b}
-footer{text-align:center;padding:20px;color:#cbd5ef}
+.answer:disabled{opacity:.8;cursor:default}
+.answer.correct{background:#dcf5e9;border-color:#35a879}
+.answer.wrong{background:#ffe6e9;border-color:#dc5968}
 @media(min-width:650px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div>
-  <h2>LearnNest 🦉</h2>
-  <small data-i18n="tagline">Learn • Organise • Grow</small>
+<!-- WELCOME -->
+<section id="welcome">
+ <div class="center" style="padding:35px 18px">
+  <div class="owl" style="width:115px;height:115px;font-size:75px;margin:auto">🦉</div>
+  <h1>Welcome to LearnNest!</h1>
+  <p>Learn • Grow • Explore</p>
+
+  <div class="card" style="max-width:430px;margin:25px auto">
+   <h3 id="welcomeTitle">Let's get started!</h3>
+   <label id="nameLabel">Your name</label>
+   <input id="newName" placeholder="Enter your name">
+
+   <label id="languageLabel">Choose your app language</label>
+   <select id="firstLanguage">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+   </select>
+
+   <button class="btn" style="width:100%" onclick="startApp()" id="startBtn">
+    Start Learning 🚀
+   </button>
+   <p class="small">Your learning journey starts here!</p>
+  </div>
  </div>
- <button class="secondary" onclick="openScreen('home')" data-i18n="home">Home</button>
+</section>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+<header>
+ <div class="top">
+  <div class="brand">
+   <div class="owl">🦉</div>
+   <div>
+    <h2>LearnNest</h2>
+    <small data-i18n="tagline">Learn, Grow & Explore</small>
+   </div>
+  </div>
+  <button class="btn light" onclick="showPage('settings')">⚙️</button>
+ </div>
+ <h3><span data-i18n="hello">Hello</span>, <span id="userName"></span>!</h3>
+ <p data-i18n="welcome">Ready to learn something new today?</p>
 </header>
 
-<!-- SPLASH -->
-<section id="splash" class="screen active center">
- <div class="panel">
-  <img src="logo.png" class="logo" alt="LearnNest owl logo">
-  <h1>LearnNest</h1>
-  <p data-i18n="tagline">Learn • Organise • Grow</p>
-  <p data-i18n="welcome">A fun place to learn and grow!</p>
-  <button onclick="startApp()" data-i18n="start">Get Started</button>
- </div>
-</section>
-
-<!-- NAME SETUP -->
-<section id="nameScreen" class="screen center">
- <div class="panel">
-  <img src="logo.png" class="logo" alt="LearnNest">
-  <h2 data-i18n="yourName">What is your name?</h2>
-  <input id="nameInput" placeholder="Enter your name">
-  <button onclick="saveName()" data-i18n="continue">Continue</button>
- </div>
-</section>
-
-<!-- LANGUAGE SETUP -->
-<section id="languageScreen" class="screen center">
- <div class="panel">
-  <h2 data-i18n="chooseLanguage">Choose your app language 🌍</h2>
-  <p data-i18n="languageInfo">Choose the language you want to use throughout the app.</p>
-  <select id="firstLanguage"></select>
-  <button onclick="saveFirstLanguage()" data-i18n="continue">Continue</button>
- </div>
-</section>
+<main>
 
 <!-- HOME -->
-<section id="home" class="screen">
- <div class="panel center">
-  <h2><span data-i18n="hello">Hello</span>, <span id="userGreeting">Learner</span>! 👋</h2>
-  <p data-i18n="homeMessage">What would you like to learn today?</p>
-  <img src="logo.png" class="logo" alt="LearnNest owl logo">
+<section id="home" class="page">
+ <div class="card">
+  <h3 data-i18n="journey">Your Learning Journey 🌟</h3>
+  <p><span data-i18n="points">Total points</span>: <b id="xp">0</b> ⭐</p>
+  <p><span data-i18n="level">Level</span>: <b id="level">1</b></p>
+  <div class="progress"><div id="xpBar"></div></div>
+  <p class="small" id="xpMessage"></p>
  </div>
 
+ <h3 data-i18n="explore">Explore LearnNest</h3>
  <div class="grid">
-  <div class="tile" onclick="openScreen('study')">
-   <span>📚</span><strong data-i18n="study">Study Zone</strong>
-  </div>
-  <div class="tile" onclick="openScreen('planner')">
-   <span>🗓️</span><strong data-i18n="planner">Daily Planner</strong>
-  </div>
-  <div class="tile" onclick="openScreen('games')">
-   <span>🎮</span><strong data-i18n="games">Language Games</strong>
-  </div>
-  <div class="tile" onclick="openScreen('tools')">
-   <span>🧮</span><strong data-i18n="tools">Smart Tools</strong>
-  </div>
-  <div class="tile" onclick="openScreen('knowledge')">
-   <span>🌟</span><strong data-i18n="knowledge">Knowledge Hub</strong>
-  </div>
-  <div class="tile" onclick="openScreen('goals')">
-   <span>🏆</span><strong data-i18n="goals">My Goals</strong>
-  </div>
-  <div class="tile" onclick="openSettings()">
-   <span>⚙️</span><strong data-i18n="settings">Settings</strong>
-  </div>
+  <button class="tile" onclick="showPage('language')"><span>🌍</span><b data-i18n="language">Language Games</b></button>
+  <button class="tile" onclick="showPage('study')"><span>📚</span><b data-i18n="study">Study Zone</b></button>
+  <button class="tile" onclick="showPage('planner')"><span>🗓️</span><b data-i18n="planner">Daily Planner</b></button>
+  <button class="tile" onclick="showPage('tools')"><span>🧮</span><b data-i18n="tools">Smart Tools</b></button>
+  <button class="tile" onclick="showPage('knowledge')"><span>💡</span><b data-i18n="knowledge">Knowledge Hub</b></button>
+  <button class="tile" onclick="showPage('goals')"><span>🏆</span><b data-i18n="goals">My Goals</b></button>
+ </div>
+</section>
+
+<!-- LANGUAGE GAMES -->
+<section id="language" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="language">Language Games 🌍</h2>
+  <p data-i18n="chooseCourse">Choose a language to practise.</p>
+  <label data-i18n="learningLanguage">Language you want to learn</label>
+  <select id="course" onchange="resetGame()">
+   <option value="es">Spanish</option>
+   <option value="fr">French</option>
+   <option value="de">German</option>
+   <option value="ja">Japanese</option>
+   <option value="ko">Korean</option>
+   <option value="hi">Hindi</option>
+   <option value="en">English</option>
+   <option value="pa">Punjabi</option>
+   <option value="it">Italian</option>
+   <option value="ar">Arabic</option>
+  </select>
+  <p class="small" data-i18n="courseNote">Choose the correct meaning of each word.</p>
+ </div>
+
+ <div class="card">
+  <h3 data-i18n="quiz">Vocabulary Quiz 🎮</h3>
+  <p id="questionCount"></p>
+  <h2 id="question">Hello</h2>
+  <div id="answers"></div>
+  <p id="gameFeedback" aria-live="polite"></p>
+  <button class="btn" id="nextBtn" onclick="nextQuestion()" data-i18n="next">Next Question</button>
+  <p><span data-i18n="gameScore">Score</span>: <b id="score">0</b></p>
+  <button class="btn light" onclick="resetGame()" data-i18n="restart">Restart Quiz</button>
  </div>
 </section>
 
 <!-- STUDY ZONE -->
-<section id="study" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="study">Study Zone 📚</h2>
- <div class="panel">
-  <h3 data-i18n="addNote">Add a study note</h3>
-  <input id="noteTitle" data-placeholder="noteTitle">
-  <textarea id="noteText" data-placeholder="writeNote"></textarea>
-  <button onclick="addNote()" data-i18n="save">Save</button>
+<section id="study" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="study">Study Zone 📚</h2>
+  <input id="noteTitle" data-placeholder="noteTitle" placeholder="Note title">
+  <textarea id="noteText" data-placeholder="noteText" placeholder="Write your notes here..."></textarea>
+  <button class="btn" onclick="addNote()" data-i18n="saveNote">Save Note</button>
  </div>
- <div id="notesList"></div>
-</section>
-
-<!-- DAILY PLANNER -->
-<section id="planner" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="planner">Daily Planner 🗓️</h2>
- <div class="panel">
-  <input id="taskInput" data-placeholder="taskPlaceholder">
-  <button onclick="addTask()" data-i18n="addTask">Add task</button>
- </div>
- <div id="taskList"></div>
-</section>
-
-<!-- LANGUAGE GAMES -->
-<section id="games" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="games">Language Games 🎮</h2>
-
- <div class="panel">
-  <h3 data-i18n="learnLanguage">Which language do you want to learn?</h3>
-  <select id="learnLanguage" onchange="resetGame()"></select>
-  <p data-i18n="gameInstructions">Choose the correct meaning of each word. Earn points for correct answers!</p>
-  <div class="center">
-   <h3>⭐ <span data-i18n="points">Points</span>: <span id="xp">0</span></h3>
-   <p><span data-i18n="level">Level</span>: <span id="level">1</span></p>
-   <div class="progress"><div id="xpBar"></div></div>
-  </div>
- </div>
-
- <div class="panel center" id="gamePanel">
-  <p class="small" id="questionNumber"></p>
-  <h2 id="question">Ready to play?</h2>
-  <div id="answers"></div>
-  <p id="gameFeedback"></p>
-  <button onclick="nextQuestion()" id="nextButton" data-i18n="next" disabled>Next</button>
-  <button class="secondary" onclick="resetGame()" data-i18n="playAgain">Start again</button>
+ <div class="card">
+  <h3 data-i18n="savedNotes">Your Notes</h3>
+  <div id="notesList"></div>
  </div>
 </section>
 
-<!-- SMART TOOLS -->
-<section id="tools" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="tools">Smart Tools 🧮</h2>
- <div class="panel">
-  <h3 data-i18n="calculator">Simple Calculator</h3>
-  <input id="num1" type="number" data-placeholder="firstNumber">
-  <input id="num2" type="number" data-placeholder="secondNumber">
-  <button onclick="calculate('+')">+</button>
-  <button onclick="calculate('-')">−</button>
-  <button onclick="calculate('*')">×</button>
-  <button onclick="calculate('/')">÷</button>
-  <h3 id="calcResult"></h3>
+<!-- PLANNER -->
+<section id="planner" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="planner">Daily Planner 🗓️</h2>
+  <input id="taskText" data-placeholder="taskPlaceholder" placeholder="Enter your task">
+  <label data-i18n="taskDate">Task date</label>
+  <input type="date" id="taskDate">
+  <button class="btn" onclick="addTask()" data-i18n="addTask">Add Task</button>
  </div>
- <div class="panel">
-  <h3 data-i18n="converter">Kilometres to metres</h3>
-  <input id="km" type="number" data-placeholder="enterKm">
-  <button onclick="convertKm()" data-i18n="convert">Convert</button>
-  <h3 id="convertResult"></h3>
+ <div class="card">
+  <h3 data-i18n="yourTasks">Your Tasks</h3>
+  <div id="tasksList"></div>
+ </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="tools">Smart Tools 🧮</h2>
+  <h3 data-i18n="calculator">Calculator</h3>
+  <input id="calcInput" data-placeholder="calcPlaceholder" placeholder="Example: 25 + 15 * 2">
+  <button class="btn" onclick="calculate()" data-i18n="calculate">Calculate</button>
+  <p id="calcResult" aria-live="polite"></p>
+ </div>
+
+ <div class="card">
+  <h3 data-i18n="converter">Unit Converter</h3>
+  <input type="number" id="convertValue" data-placeholder="enterNumber" placeholder="Enter value">
+  <select id="convertType">
+   <option value="km" data-i18n="km">Kilometres to Miles</option>
+   <option value="mi" data-i18n="mi">Miles to Kilometres</option>
+   <option value="kg" data-i18n="kg">Kilograms to Pounds</option>
+   <option value="lb" data-i18n="lb">Pounds to Kilograms</option>
+   <option value="c" data-i18n="c">Celsius to Fahrenheit</option>
+   <option value="f" data-i18n="f">Fahrenheit to Celsius</option>
+  </select>
+  <button class="btn" onclick="convert()" data-i18n="convert">Convert</button>
+  <p id="convertResult" aria-live="polite"></p>
  </div>
 </section>
 
 <!-- KNOWLEDGE -->
-<section id="knowledge" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="knowledge">Knowledge Hub 🌟</h2>
- <div class="panel center">
-  <h3 data-i18n="didYouKnow">Did you know?</h3>
-  <p id="factText">Octopuses have three hearts!</p>
-  <button onclick="newFact()" data-i18n="anotherFact">Another fact</button>
+<section id="knowledge" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="knowledge">Knowledge Hub 💡</h2>
+  <p data-i18n="factIntro">Discover something interesting!</p>
+  <h3 id="fact"></h3>
+  <button class="btn" onclick="newFact()" data-i18n="anotherFact">Another Fact</button>
  </div>
 </section>
 
 <!-- GOALS -->
-<section id="goals" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="goals">My Goals 🏆</h2>
- <div class="panel">
-  <input id="goalInput" data-placeholder="goalPlaceholder">
-  <button onclick="addGoal()" data-i18n="addGoal">Add goal</button>
+<section id="goals" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="goals">My Goals 🏆</h2>
+  <input id="goalText" data-placeholder="goalPlaceholder" placeholder="Write a goal">
+  <button class="btn" onclick="addGoal()" data-i18n="addGoal">Add Goal</button>
  </div>
- <div id="goalList"></div>
+ <div class="card">
+  <h3 data-i18n="yourGoals">Your Goals</h3>
+  <div id="goalsList"></div>
+ </div>
 </section>
 
 <!-- SETTINGS -->
-<section id="settings" class="screen">
- <button class="secondary" onclick="openScreen('home')" data-i18n="back">← Back</button>
- <h2 data-i18n="settings">Settings ⚙️</h2>
- <div class="panel">
-  <h3 data-i18n="changeName">Change your name</h3>
-  <input id="settingsName">
-  <button onclick="updateName()" data-i18n="save">Save</button>
- </div>
- <div class="panel">
-  <h3 data-i18n="chooseLanguage">App language</h3>
-  <select id="settingsLanguage" onchange="changeLanguage(this.value)"></select>
-  <p class="small" data-i18n="languageInfo">Choose the language you want to use throughout the app.</p>
- </div>
- <div class="panel">
-  <h3 data-i18n="reminders">Daily reminders</h3>
-  <input type="time" id="reminderTime" value="18:00">
-  <button onclick="enableReminder()" data-i18n="enableReminder">Enable reminders</button>
-  <button class="danger" onclick="disableReminder()" data-i18n="disableReminder">Turn off reminders</button>
-  <p id="reminderStatus"></p>
+<section id="settings" class="page hidden">
+ <div class="card">
+  <h2 data-i18n="settings">Settings ⚙️</h2>
+  <label data-i18n="yourName">Your name</label>
+  <input id="editName">
+  <button class="btn" onclick="changeName()" data-i18n="saveName">Save Name</button>
+
+  <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+
+  <label data-i18n="appLanguage">App Language</label>
+  <select id="appLanguage" onchange="changeLanguage(this.value)">
+   <option value="en">English</option>
+   <option value="hi">हिन्दी</option>
+   <option value="pa">ਪੰਜਾਬੀ</option>
+  </select>
+  <p class="small" data-i18n="translationNote">Changing this setting translates the app interface.</p>
+
+  <button class="btn red" onclick="resetApp()" data-i18n="reset">Reset App Data</button>
  </div>
 </section>
 
-<footer>LearnNest 🦉 • Learn • Organise • Grow</footer>
+</main>
+
+<nav>
+ <button onclick="showPage('home')"><span>🏠</span><span data-i18n="home">Home</span></button>
+ <button onclick="showPage('language')"><span>🌍</span><span data-i18n="learnShort">Learn</span></button>
+ <button onclick="showPage('study')"><span>📚</span><span data-i18n="studyShort">Study</span></button>
+ <button onclick="showPage('planner')"><span>🗓️</span><span data-i18n="planShort">Plan</span></button>
+ <button onclick="showPage('goals')"><span>🏆</span><span data-i18n="goalsShort">Goals</span></button>
+</nav>
+<footer>LearnNest 🦉 • Learn • Grow • Explore</footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ---------------- TRANSLATIONS ---------------- */
+/* APP TRANSLATIONS */
 
-const languages = {
- English:"English",
- Hindi:"हिन्दी",
- Punjabi:"ਪੰਜਾਬੀ",
- Urdu:"اردو",
- French:"Français",
- Spanish:"Español",
- German:"Deutsch",
- Japanese:"日本語"
+const translations={
+en:{
+tagline:"Learn, Grow & Explore",hello:"Hello",welcome:"Ready to learn something new today?",
+journey:"Your Learning Journey 🌟",points:"Total points",level:"Level",
+explore:"Explore LearnNest",language:"Language Games",study:"Study Zone",
+planner:"Daily Planner",tools:"Smart Tools",knowledge:"Knowledge Hub",goals:"My Goals",
+chooseCourse:"Choose a language to practise.",learningLanguage:"Language you want to learn",
+courseNote:"Choose the correct meaning of each word.",quiz:"Vocabulary Quiz 🎮",
+gameScore:"Score",next:"Next Question",restart:"Restart Quiz",
+saveNote:"Save Note",savedNotes:"Your Notes",addTask:"Add Task",yourTasks:"Your Tasks",
+taskDate:"Task date",calculator:"Calculator",calculate:"Calculate",
+converter:"Unit Converter",convert:"Convert",factIntro:"Discover something interesting!",
+anotherFact:"Another Fact",addGoal:"Add Goal",yourGoals:"Your Goals",
+settings:"Settings",yourName:"Your name",saveName:"Save Name",
+appLanguage:"App Language",translationNote:"Changing this setting translates the app interface.",
+reset:"Reset App Data",home:"Home",learnShort:"Learn",studyShort:"Study",
+planShort:"Plan",goalsShort:"Goals",correct:"Correct! You earned 10 points.",
+wrong:"Not quite! Correct answer: ",finished:"Quiz completed!",
+saved:"Saved successfully!",deleted:"Deleted!",noNotes:"No notes yet.",
+noTasks:"No tasks yet.",noGoals:"No goals yet.",enterName:"Please enter your name.",
+enterNote:"Please write a note.",enterTask:"Please enter a task.",
+enterGoal:"Please enter a goal.",levelMessage:"Keep learning to earn points!",
+translationDone:"App language updated!",confirmReset:"Erase all app data?",
+noteTitle:"Note title",noteText:"Write your notes here...",
+taskPlaceholder:"Enter your task",goalPlaceholder:"Write a goal",
+calcPlaceholder:"Example: 25 + 15 * 2",enterNumber:"Enter value",
+km:"Kilometres to Miles",mi:"Miles to Kilometres",
+kg:"Kilograms to Pounds",lb:"Pounds to Kilograms",
+c:"Celsius to Fahrenheit",f:"Fahrenheit to Celsius",
+empty:"Nothing here yet.",taskDone:"Task completed!",
+goalDone:"Goal completed!",invalid:"Please enter a valid calculation.",
+result:"Result: ",resetDone:"App reset. Please refresh the page."
+},
+hi:{
+tagline:"सीखें, बढ़ें और खोजें",hello:"नमस्ते",welcome:"आज कुछ नया सीखने के लिए तैयार हैं?",
+journey:"आपकी सीखने की यात्रा 🌟",points:"कुल अंक",level:"स्तर",
+explore:"LearnNest खोजें",language:"भाषा के खेल",study:"अध्ययन क्षेत्र",
+planner:"दैनिक योजनाकार",tools:"स्मार्ट टूल्स",knowledge:"ज्ञान केंद्र",goals:"मेरे लक्ष्य",
+chooseCourse:"अभ्यास के लिए भाषा चुनें।",learningLanguage:"सीखने के लिए भाषा चुनें",
+courseNote:"शब्द का सही अर्थ चुनें।",quiz:"शब्दावली प्रश्नोत्तरी 🎮",
+gameScore:"अंक",next:"अगला प्रश्न",restart:"प्रश्नोत्तरी फिर से शुरू करें",
+saveNote:"नोट सेव करें",savedNotes:"आपके नोट्स",addTask:"कार्य जोड़ें",yourTasks:"आपके कार्य",
+taskDate:"कार्य की तारीख",calculator:"कैलकुलेटर",calculate:"गणना करें",
+converter:"इकाई परिवर्तक",convert:"बदलें",factIntro:"कुछ रोचक जानें!",
+anotherFact:"एक और तथ्य",addGoal:"लक्ष्य जोड़ें",yourGoals:"आपके लक्ष्य",
+settings:"सेटिंग्स",yourName:"आपका नाम",saveName:"नाम सेव करें",
+appLanguage:"ऐप की भाषा",translationNote:"यह सेटिंग ऐप के इंटरफेस की भाषा बदलती है।",
+reset:"ऐप का डेटा मिटाएँ",home:"होम",learnShort:"सीखें",studyShort:"पढ़ाई",
+planShort:"योजना",goalsShort:"लक्ष्य",correct:"सही! आपको 10 अंक मिले।",
+wrong:"सही नहीं! सही उत्तर: ",finished:"प्रश्नोत्तरी पूरी हुई!",
+saved:"सफलतापूर्वक सेव हुआ!",deleted:"हटा दिया गया!",noNotes:"अभी कोई नोट नहीं।",
+noTasks:"अभी कोई कार्य नहीं।",noGoals:"अभी कोई लक्ष्य नहीं।",
+enterName:"कृपया अपना नाम लिखें।",enterNote:"कृपया नोट लिखें।",
+enterTask:"कृपया कार्य लिखें।",enterGoal:"कृपया लक्ष्य लिखें।",
+levelMessage:"अंक पाने के लिए सीखते रहें!",translationDone:"ऐप की भाषा बदल गई!",
+confirmReset:"क्या आप पूरा ऐप डेटा मिटाना चाहते हैं?",
+noteTitle:"नोट का शीर्षक",noteText:"यहाँ अपने नोट लिखें...",
+taskPlaceholder:"अपना कार्य लिखें",goalPlaceholder:"अपना लक्ष्य लिखें",
+calcPlaceholder:"उदाहरण: 25 + 15 * 2",enterNumber:"संख्या लिखें",
+km:"किलोमीटर से मील",mi:"मील से किलोमीटर",
+kg:"किलोग्राम से पाउंड",lb:"पाउंड से किलोग्राम",
+c:"सेल्सियस से फ़ारेनहाइट",f:"फ़ारेनहाइट से सेल्सियस",
+empty:"अभी कुछ नहीं है।",taskDone:"कार्य पूरा हुआ!",
+goalDone:"लक्ष्य पूरा हुआ!",invalid:"कृपया सही गणना लिखें।",
+result:"परिणाम: ",resetDone:"ऐप रीसेट हुआ। पेज रिफ्रेश करें।"
+},
+pa:{
+tagline:"ਸਿੱਖੋ, ਵਧੋ ਅਤੇ ਖੋਜੋ",hello:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ",welcome:"ਅੱਜ ਕੁਝ ਨਵਾਂ ਸਿੱਖਣ ਲਈ ਤਿਆਰ ਹੋ?",
+journey:"ਤੁਹਾਡਾ ਸਿੱਖਣ ਦਾ ਸਫ਼ਰ 🌟",points:"ਕੁੱਲ ਅੰਕ",level:"ਪੱਧਰ",
+explore:"LearnNest ਦੀ ਖੋਜ ਕਰੋ",language:"ਭਾਸ਼ਾ ਦੀਆਂ ਖੇਡਾਂ",study:"ਪੜ੍ਹਾਈ ਖੇਤਰ",
+planner:"ਰੋਜ਼ਾਨਾ ਯੋਜਨਾਕਾਰ",tools:"ਸਮਾਰਟ ਟੂਲ",knowledge:"ਗਿਆਨ ਕੇਂਦਰ",goals:"ਮੇਰੇ ਟੀਚੇ",
+chooseCourse:"ਅਭਿਆਸ ਲਈ ਭਾਸ਼ਾ ਚੁਣੋ।",learningLanguage:"ਸਿੱਖਣ ਲਈ ਭਾਸ਼ਾ ਚੁਣੋ",
+courseNote:"ਸ਼ਬਦ ਦਾ ਸਹੀ ਅਰਥ ਚੁਣੋ।",quiz:"ਸ਼ਬਦਾਵਲੀ ਕਵਿਜ਼ 🎮",
+gameScore:"ਅੰਕ",next:"ਅਗਲਾ ਸਵਾਲ",restart:"ਕਵਿਜ਼ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ",
+saveNote:"ਨੋਟ ਸੇਵ ਕਰੋ",savedNotes:"ਤੁਹਾਡੇ ਨੋਟ",addTask:"ਕੰਮ ਜੋੜੋ",yourTasks:"ਤੁਹਾਡੇ ਕੰਮ",
+taskDate:"ਕੰਮ ਦੀ ਤਾਰੀਖ",calculator:"ਕੈਲਕੁਲੇਟਰ",calculate:"ਹਿਸਾਬ ਕਰੋ",
+converter:"ਇਕਾਈ ਬਦਲੋ",convert:"ਬਦਲੋ",factIntro:"ਕੁਝ ਦਿਲਚਸਪ ਜਾਣੋ!",
+anotherFact:"ਇੱਕ ਹੋਰ ਤੱਥ",addGoal:"ਟੀਚਾ ਜੋੜੋ",yourGoals:"ਤੁਹਾਡੇ ਟੀਚੇ",
+settings:"ਸੈਟਿੰਗਾਂ",yourName:"ਤੁਹਾਡਾ ਨਾਮ",saveName:"ਨਾਮ ਸੇਵ ਕਰੋ",
+appLanguage:"ਐਪ ਦੀ ਭਾਸ਼ਾ",translationNote:"ਇਹ ਸੈਟਿੰਗ ਐਪ ਦੀ ਭਾਸ਼ਾ ਬਦਲਦੀ ਹੈ।",
+reset:"ਐਪ ਦਾ ਡਾਟਾ ਮਿਟਾਓ",home:"ਘਰ",learnShort:"ਸਿੱਖੋ",studyShort:"ਪੜ੍ਹਾਈ",
+planShort:"ਯੋਜਨਾ",goalsShort:"ਟੀਚੇ",correct:"ਸਹੀ! ਤੁਹਾਨੂੰ 10 ਅੰਕ ਮਿਲੇ।",
+wrong:"ਗਲਤ! ਸਹੀ ਜਵਾਬ: ",finished:"ਕਵਿਜ਼ ਪੂਰੀ ਹੋਈ!",
+saved:"ਸਫਲਤਾਪੂਰਵਕ ਸੇਵ ਹੋਇਆ!",deleted:"ਮਿਟਾ ਦਿੱਤਾ!",noNotes:"ਹਾਲੇ ਕੋਈ ਨੋਟ ਨਹੀਂ।",
+noTasks:"ਹਾਲੇ ਕੋਈ ਕੰਮ ਨਹੀਂ।",noGoals:"ਹਾਲੇ ਕੋਈ ਟੀਚਾ ਨਹੀਂ।",
+enterName:"ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਲਿਖੋ।",enterNote:"ਕਿਰਪਾ ਕਰਕੇ ਨੋਟ ਲਿਖੋ।",
+enterTask:"ਕਿਰਪਾ ਕਰਕੇ ਕੰਮ ਲਿਖੋ।",enterGoal:"ਕਿਰਪਾ ਕਰਕੇ ਟੀਚਾ ਲਿਖੋ।",
+levelMessage:"ਅੰਕ ਹਾਸਲ ਕਰਨ ਲਈ ਸਿੱਖਦੇ ਰਹੋ!",translationDone:"ਐਪ ਦੀ ਭਾਸ਼ਾ ਬਦਲ ਗਈ!",
+confirmReset:"ਕੀ ਤੁਸੀਂ ਸਾਰਾ ਐਪ ਡਾਟਾ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+noteTitle:"ਨੋਟ ਦਾ ਸਿਰਲੇਖ",noteText:"ਇੱਥੇ ਆਪਣੇ ਨੋਟ ਲਿਖੋ...",
+taskPlaceholder:"ਆਪਣਾ ਕੰਮ ਲਿਖੋ",goalPlaceholder:"ਆਪਣਾ ਟੀਚਾ ਲਿਖੋ",
+calcPlaceholder:"ਉਦਾਹਰਨ: 25 + 15 * 2",enterNumber:"ਨੰਬਰ ਲਿਖੋ",
+km:"ਕਿਲੋਮੀਟਰ ਤੋਂ ਮੀਲ",mi:"ਮੀਲ ਤੋਂ ਕਿਲੋਮੀਟਰ",
+kg:"ਕਿਲੋਗ੍ਰਾਮ ਤੋਂ ਪੌਂਡ",lb:"ਪੌਂਡ ਤੋਂ ਕਿਲੋਗ੍ਰਾਮ",
+c:"ਸੈਲਸੀਅਸ ਤੋਂ ਫਾਰਨਹਾਈਟ",f:"ਫਾਰਨਹਾਈਟ ਤੋਂ ਸੈਲਸੀਅਸ",
+empty:"ਹਾਲੇ ਕੁਝ ਨਹੀਂ ਹੈ।",taskDone:"ਕੰਮ ਪੂਰਾ ਹੋਇਆ!",
+goalDone:"ਟੀਚਾ ਪੂਰਾ ਹੋਇਆ!",invalid:"ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਹਿਸਾਬ ਲਿਖੋ।",
+result:"ਨਤੀਜਾ: ",resetDone:"ਐਪ ਰੀਸੈਟ ਹੋਇਆ। ਪੇਜ ਰਿਫਰੈਸ਼ ਕਰੋ।"
+}
 };
 
-const translations = {
- English:{
- tagline:"Learn • Organise • Grow",welcome:"A fun place to learn and grow!",
- start:"Get Started",yourName:"What is your name?",continue:"Continue",
- chooseLanguage:"Choose your app language 🌍",
- languageInfo:"Choose the language you want to use throughout the app.",
- home:"Home",hello:"Hello",homeMessage:"What would you like to learn today?",
- study:"Study Zone",planner:"Daily Planner",games:"Language Games",
- tools:"Smart Tools",knowledge:"Knowledge Hub",goals:"My Goals",
- settings:"Settings",back:"← Back",addNote:"Add a study note",
- noteTitle:"Note title",writeNote:"Write your note here...",
- save:"Save",taskPlaceholder:"Enter a task",addTask:"Add task",
- learnLanguage:"Which language do you want to learn?",
- gameInstructions:"Choose the correct meaning of each word. Earn points for correct answers!",
- points:"Points",level:"Level",next:"Next",playAgain:"Start again",
- calculator:"Simple Calculator",firstNumber:"First number",secondNumber:"Second number",
- converter:"Kilometres to metres",enterKm:"Enter kilometres",convert:"Convert",
- didYouKnow:"Did you know?",anotherFact:"Another fact",
- goalPlaceholder:"Enter your goal",addGoal:"Add goal",
- changeName:"Change your name",reminders:"Daily reminders",
- enableReminder:"Enable reminders",disableReminder:"Turn off reminders",
- correct:"Great job! Correct answer! 🎉",incorrect:"Good try! The correct answer is:",
- finished:"You finished the game! Well done!",empty:"Please enter something first.",
- reminderOn:"Reminder preference enabled.",reminderOff:"Reminders are off.",
- noNotes:"No notes yet.",noTasks:"No tasks yet.",noGoals:"No goals yet.",
- deleted:"Delete",complete:"Completed"
- },
- Hindi:{
- tagline:"सीखें • व्यवस्थित करें • आगे बढ़ें",welcome:"सीखने और आगे बढ़ने की मज़ेदार जगह!",
- start:"शुरू करें",yourName:"आपका नाम क्या है?",continue:"आगे बढ़ें",
- chooseLanguage:"ऐप की भाषा चुनें 🌍",
- languageInfo:"पूरे ऐप में इस्तेमाल करने के लिए अपनी भाषा चुनें।",
- home:"होम",hello:"नमस्ते",homeMessage:"आज आप क्या सीखना चाहेंगे?",
- study:"पढ़ाई का क्षेत्र",planner:"दैनिक योजना",games:"भाषा के खेल",
- tools:"स्मार्ट टूल्स",knowledge:"ज्ञान केंद्र",goals:"मेरे लक्ष्य",
- settings:"सेटिंग्स",back:"← वापस",addNote:"पढ़ाई का नोट जोड़ें",
- noteTitle:"नोट का शीर्षक",writeNote:"यहाँ अपना नोट लिखें...",
- save:"सेव करें",taskPlaceholder:"अपना काम लिखें",addTask:"काम जोड़ें",
- learnLanguage:"आप कौन सी भाषा सीखना चाहते हैं?",
- gameInstructions:"शब्द का सही अर्थ चुनें। सही जवाब पर अंक पाएं!",
- points:"अंक",level:"स्तर",next:"अगला",playAgain:"फिर से खेलें",
- calculator:"सरल कैलकुलेटर",firstNumber:"पहली संख्या",secondNumber:"दूसरी संख्या",
- converter:"किलोमीटर से मीटर",enterKm:"किलोमीटर लिखें",convert:"बदलें",
- didYouKnow:"क्या आप जानते हैं?",anotherFact:"एक और तथ्य",
- goalPlaceholder:"अपना लक्ष्य लिखें",addGoal:"लक्ष्य जोड़ें",
- changeName:"अपना नाम बदलें",reminders:"रोज़ के रिमाइंडर",
- enableReminder:"रिमाइंडर चालू करें",disableReminder:"रिमाइंडर बंद करें",
- correct:"बहुत बढ़िया! सही जवाब! 🎉",incorrect:"अच्छी कोशिश! सही जवाब है:",
- finished:"आपने खेल पूरा कर लिया! शाबाश!",empty:"पहले कुछ लिखें।",
- reminderOn:"रिमाइंडर की पसंद सेव हो गई।",reminderOff:"रिमाइंडर बंद हैं।",
- noNotes:"अभी कोई नोट नहीं है।",noTasks:"अभी कोई काम नहीं है।",noGoals:"अभी कोई लक्ष्य नहीं है।",
- deleted:"हटाएँ",complete:"पूरा हुआ"
- },
- Punjabi:{
- tagline:"ਸਿੱਖੋ • ਵਿਵਸਥਿਤ ਕਰੋ • ਅੱਗੇ ਵਧੋ",welcome:"ਸਿੱਖਣ ਅਤੇ ਅੱਗੇ ਵਧਣ ਦੀ ਮਜ਼ੇਦਾਰ ਜਗ੍ਹਾ!",
- start:"ਸ਼ੁਰੂ ਕਰੋ",yourName:"ਤੁਹਾਡਾ ਨਾਮ ਕੀ ਹੈ?",continue:"ਅੱਗੇ ਵਧੋ",
- chooseLanguage:"ਐਪ ਦੀ ਭਾਸ਼ਾ ਚੁਣੋ 🌍",
- languageInfo:"ਪੂਰੀ ਐਪ ਵਿੱਚ ਵਰਤਣ ਲਈ ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ।",
- home:"ਮੁੱਖ ਪੰਨਾ",hello:"ਸਤ ਸ੍ਰੀ ਅਕਾਲ",homeMessage:"ਅੱਜ ਤੁਸੀਂ ਕੀ ਸਿੱਖਣਾ ਚਾਹੋਗੇ?",
- study:"ਪੜ੍ਹਾਈ",planner:"ਰੋਜ਼ਾਨਾ ਯੋਜਨਾ",games:"ਭਾਸ਼ਾ ਦੀਆਂ ਖੇਡਾਂ",
- tools:"ਸਮਾਰਟ ਟੂਲ",knowledge:"ਗਿਆਨ ਕੇਂਦਰ",goals:"ਮੇਰੇ ਟੀਚੇ",
- settings:"ਸੈਟਿੰਗਾਂ",back:"← ਵਾਪਸ",addNote:"ਪੜ੍ਹਾਈ ਦਾ ਨੋਟ ਜੋੜੋ",
- noteTitle:"ਨੋਟ ਦਾ ਸਿਰਲੇਖ",writeNote:"ਆਪਣਾ ਨੋਟ ਇੱਥੇ ਲਿਖੋ...",
- save:"ਸੇਵ ਕਰੋ",taskPlaceholder:"ਆਪਣਾ ਕੰਮ ਲਿਖੋ",addTask:"ਕੰਮ ਜੋੜੋ",
- learnLanguage:"ਤੁਸੀਂ ਕਿਹੜੀ ਭਾਸ਼ਾ ਸਿੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
- gameInstructions:"ਸ਼ਬਦ ਦਾ ਸਹੀ ਅਰਥ ਚੁਣੋ। ਸਹੀ ਜਵਾਬ ਲਈ ਅੰਕ ਪ੍ਰਾਪਤ ਕਰੋ!",
- points:"ਅੰਕ",level:"ਪੱਧਰ",next:"ਅਗਲਾ",playAgain:"ਦੁਬਾਰਾ ਖੇਡੋ",
- calculator:"ਸਧਾਰਨ ਕੈਲਕੁਲੇਟਰ",firstNumber:"ਪਹਿਲਾ ਨੰਬਰ",secondNumber:"ਦੂਜਾ ਨੰਬਰ",
- converter:"ਕਿਲੋਮੀਟਰ ਤੋਂ ਮੀਟਰ",enterKm:"ਕਿਲੋਮੀਟਰ ਲਿਖੋ",convert:"ਬਦਲੋ",
- didYouKnow:"ਕੀ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ?",anotherFact:"ਇੱਕ ਹੋਰ ਤੱਥ",
- goalPlaceholder:"ਆਪਣਾ ਟੀਚਾ ਲਿਖੋ",addGoal:"ਟੀਚਾ ਜੋੜੋ",
- changeName:"ਆਪਣਾ ਨਾਮ ਬਦਲੋ",reminders:"ਰੋਜ਼ਾਨਾ ਯਾਦ ਦਿਹਾਨੀਆਂ",
- enableReminder:"ਯਾਦ ਦਿਹਾਨੀ ਚਾਲੂ ਕਰੋ",disableReminder:"ਯਾਦ ਦਿਹਾਨੀ ਬੰਦ ਕਰੋ",
- correct:"ਬਹੁਤ ਵਧੀਆ! ਸਹੀ ਜਵਾਬ! 🎉",incorrect:"ਚੰਗੀ ਕੋਸ਼ਿਸ਼! ਸਹੀ ਜਵਾਬ ਹੈ:",
- finished:"ਤੁਸੀਂ ਖੇਡ ਪੂਰੀ ਕਰ ਲਈ! ਸ਼ਾਬਾਸ਼!",empty:"ਪਹਿਲਾਂ ਕੁਝ ਲਿਖੋ।",
- reminderOn:"ਯਾਦ ਦਿਹਾਨੀ ਦੀ ਪਸੰਦ ਸੇਵ ਹੋ ਗਈ।",reminderOff:"ਯਾਦ ਦਿਹਾਨੀਆਂ ਬੰਦ ਹਨ।",
- noNotes:"ਹਾਲੇ ਕੋਈ ਨੋਟ ਨਹੀਂ।",noTasks:"ਹਾਲੇ ਕੋਈ ਕੰਮ ਨਹੀਂ।",noGoals:"ਹਾਲੇ ਕੋਈ ਟੀਚਾ ਨਹੀਂ।",
- deleted:"ਹਟਾਓ",complete:"ਪੂਰਾ ਹੋਇਆ"
- },
- Urdu:{
- tagline:"سیکھیں • منظم کریں • آگے بڑھیں",welcome:"سیکھنے اور آگے بڑھنے کی ایک دلچسپ جگہ!",
- start:"شروع کریں",yourName:"آپ کا نام کیا ہے؟",continue:"آگے بڑھیں",
- chooseLanguage:"ایپ کی زبان منتخب کریں 🌍",
- languageInfo:"پوری ایپ میں استعمال کے لیے اپنی زبان منتخب کریں۔",
- home:"ہوم",hello:"سلام",homeMessage:"آج آپ کیا سیکھنا چاہیں گے؟",
- study:"مطالعہ",planner:"روزانہ منصوبہ",games:"زبان کے کھیل",
- tools:"اسمارٹ ٹولز",knowledge:"علم کا مرکز",goals:"میرے مقاصد",
- settings:"ترتیبات",back:"← واپس",addNote:"مطالعے کا نوٹ شامل کریں",
- noteTitle:"نوٹ کا عنوان",writeNote:"اپنا نوٹ یہاں لکھیں...",
- save:"محفوظ کریں",taskPlaceholder:"اپنا کام لکھیں",addTask:"کام شامل کریں",
- learnLanguage:"آپ کون سی زبان سیکھنا چاہتے ہیں؟",
- gameInstructions:"لفظ کا صحیح مطلب منتخب کریں۔ صحیح جواب پر پوائنٹس حاصل کریں!",
- points:"پوائنٹس",level:"درجہ",next:"اگلا",playAgain:"دوبارہ کھیلیں",
- calculator:"سادہ کیلکولیٹر",firstNumber:"پہلا نمبر",secondNumber:"دوسرا نمبر",
- converter:"کلومیٹر سے میٹر",enterKm:"کلومیٹر درج کریں",convert:"تبدیل کریں",
- didYouKnow:"کیا آپ جانتے ہیں؟",anotherFact:"ایک اور حقیقت",
- goalPlaceholder:"اپنا مقصد لکھیں",addGoal:"مقصد شامل کریں",
- changeName:"اپنا نام تبدیل کریں",reminders:"روزانہ یاد دہانیاں",
- enableReminder:"یاد دہانی فعال کریں",disableReminder:"یاد دہانی بند کریں",
- correct:"بہت خوب! صحیح جواب! 🎉",incorrect:"اچھی کوشش! صحیح جواب ہے:",
- finished:"آپ نے کھیل مکمل کر لیا! شاباش!",empty:"پہلے کچھ لکھیں۔",
- reminderOn:"یاد دہانی کی ترجیح محفوظ ہوگئی۔",reminderOff:"یاد دہانیاں بند ہیں۔",
- noNotes:"ابھی کوئی نوٹ نہیں۔",noTasks:"ابھی کوئی کام نہیں۔",noGoals:"ابھی کوئی مقصد نہیں۔",
- deleted:"حذف کریں",complete:"مکمل"
- },
- French:{
- tagline:"Apprendre • Organiser • Grandir",welcome:"Un endroit amusant pour apprendre !",
- start:"Commencer",yourName:"Comment vous appelez-vous ?",continue:"Continuer",
- chooseLanguage:"Choisissez la langue de l'application 🌍",
- languageInfo:"Choisissez la langue à utiliser dans toute l'application.",
- home:"Accueil",hello:"Bonjour",homeMessage:"Que voulez-vous apprendre aujourd'hui ?",
- study:"Espace d'étude",planner:"Planning quotidien",games:"Jeux de langues",
- tools:"Outils intelligents",knowledge:"Centre de connaissances",goals:"Mes objectifs",
- settings:"Paramètres",back:"← Retour",addNote:"Ajouter une note",
- noteTitle:"Titre de la note",writeNote:"Écrivez votre note ici...",
- save:"Enregistrer",taskPlaceholder:"Saisir une tâche",addTask:"Ajouter une tâche",
- learnLanguage:"Quelle langue voulez-vous apprendre ?",
- gameInstructions:"Choisissez le bon sens du mot. Gagnez des points !",
- points:"Points",level:"Niveau",next:"Suivant",playAgain:"Rejouer",
- calculator:"Calculatrice simple",firstNumber:"Premier nombre",secondNumber:"Deuxième nombre",
- converter:"Kilomètres en mètres",enterKm:"Saisir les kilomètres",convert:"Convertir",
- didYouKnow:"Le saviez-vous ?",anotherFact:"Un autre fait",
- goalPlaceholder:"Saisir votre objectif",addGoal:"Ajouter un objectif",
- changeName:"Changer votre nom",reminders:"Rappels quotidiens",
- enableReminder:"Activer les rappels",disableReminder:"Désactiver les rappels",
- correct:"Bravo ! Bonne réponse ! 🎉",incorrect:"Bien essayé ! La bonne réponse est :",
- finished:"Jeu terminé ! Bravo !",empty:"Veuillez d'abord saisir quelque chose.",
- reminderOn:"Préférence de rappel enregistrée.",reminderOff:"Rappels désactivés.",
- noNotes:"Aucune note pour le moment.",noTasks:"Aucune tâche pour le moment.",
- noGoals:"Aucun objectif pour le moment.",deleted:"Supprimer",complete:"Terminé"
- },
- Spanish:{
- tagline:"Aprender • Organizar • Crecer",welcome:"¡Un lugar divertido para aprender!",
- start:"Comenzar",yourName:"¿Cómo te llamas?",continue:"Continuar",
- chooseLanguage:"Elige el idioma de la aplicación 🌍",
- languageInfo:"Elige el idioma que quieres usar en toda la aplicación.",
- home:"Inicio",hello:"Hola",homeMessage:"¿Qué quieres aprender hoy?",
- study:"Zona de estudio",planner:"Plan diario",games:"Juegos de idiomas",
- tools:"Herramientas inteligentes",knowledge:"Centro de conocimiento",goals:"Mis objetivos",
- settings:"Configuración",back:"← Volver",addNote:"Añadir una nota",
- noteTitle:"Título de la nota",writeNote:"Escribe tu nota aquí...",
- save:"Guardar",taskPlaceholder:"Escribe una tarea",addTask:"Añadir tarea",
- learnLanguage:"¿Qué idioma quieres aprender?",
- gameInstructions:"Elige el significado correcto. ¡Gana puntos por acertar!",
- points:"Puntos",level:"Nivel",next:"Siguiente",playAgain:"Jugar otra vez",
- calculator:"Calculadora sencilla",firstNumber:"Primer número",secondNumber:"Segundo número",
- converter:"Kilómetros a metros",enterKm:"Introduce kilómetros",convert:"Convertir",
- didYouKnow:"¿Sabías que?",anotherFact:"Otro dato",
- goalPlaceholder:"Escribe tu objetivo",addGoal:"Añadir objetivo",
- changeName:"Cambiar tu nombre",reminders:"Recordatorios diarios",
- enableReminder:"Activar recordatorios",disableReminder:"Desactivar recordatorios",
- correct:"¡Muy bien! ¡Respuesta correcta! 🎉",incorrect:"¡Buen intento! La respuesta correcta es:",
- finished:"¡Terminaste el juego! ¡Muy bien!",empty:"Escribe algo primero.",
- reminderOn:"Preferencia de recordatorio guardada.",reminderOff:"Recordatorios desactivados.",
- noNotes:"Todavía no hay notas.",noTasks:"Todavía no hay tareas.",
- noGoals:"Todavía no hay objetivos.",deleted:"Eliminar",complete:"Completado"
- },
- German:{
- tagline:"Lernen • Organisieren • Wachsen",welcome:"Ein lustiger Ort zum Lernen!",
- start:"Los geht's",yourName:"Wie heißt du?",continue:"Weiter",
- chooseLan
+/* APP DATA */
+
+const STORAGE_KEY="learnnest_complete_v1";
+function emptyData(){
+ return {name:"",language:"",xp:0,notes:[],tasks:[],goals:[]};
+}
+function loadData(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  return saved?{...emptyData(),...JSON.parse(saved)}:emptyData();
+ }catch(e){return emptyData();}
+}
+let data=loadData();
+let lang=data.language||"en";
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+function save(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ }catch(e){toast("Unable to save. Browser storage may be full.");}
+}
+function t(key){
+ return translations[lang]?.[key]||translations.en[key]||key;
+}
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2200);
+}
+
+/* START AND NAVIGATION */
+
+function startApp(){
+ const name=document.getElementById("newName").value.trim();
+ if(!name){alert(translations[document.getElementById("firstLanguage").value].enterName);return;}
+ data.name=name;
+ data.language=document.getElementById("firstLanguage").value;
+ lang=data.language;
+ save();
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("app").classList.remove("hidden");
+ translateScreen();
+ renderAll();
+ showPage("home");
+}
+
+function showPage(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ if(page==="settings")document.getElementById("editName").value=data.name;
+ if(page==="study")renderNotes();
+ if(page==="planner")renderTasks();
+ if(page==="goals")renderGoals();
+ if(page==="language")renderQuestion();
+ currentPage=page;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function translateScreen(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  el.textContent=t(el.dataset.i18n);
+ });
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{
+  el.placeholder=t(el.dataset.placeholder);
+ });
+ document.getElementById("appLanguage").value=lang;
+ document.getElementById("userName").textContent=data.name;
+ document.getElementById("xpMessage").textContent=t("levelMessage");
+ updateHome();
+}
+
+function changeLanguage(value){
+ lang=value;
+ data.language=value;
+ save();
+ translateScreen();
+ renderAll();
+ toast(t("translationDone"));
+}
+
+function changeName(){
+ const n=document.getElementById("editName").value.trim();
+ if(!n){toast(t("enterName"));return;}
+ data.name=n;
+ save();
+ translateScreen();
+ toast(t("saved"));
+}
+
+function resetApp(){
+ if(!confirm(t("confirmReset")))return;
+ localStorage.removeItem(STORAGE_KEY);
+ location.reload();
+}
+
+/* POINTS */
+
+function addXP(amount){
+ data.xp+=amount;
+ save();
+ updateHome();
+}
+function updateHome(){
+ document.getElementById("xp").textContent=data.xp;
+ const level=Math.floor(data.xp/100)+1;
+ document.getElementById("level").textContent=level;
+ document.getElementById("xpBar").style.width=(data.xp%100)+"%";
+ document.getElementById("xpMessage").textContent=t("levelMessage");
+}
+
+/* NOTES */
+
+function addNote(){
+ const title=document.getElementById("noteTitle").value.trim();
+ const body=document.getElementById("noteText").value.trim();
+ if(!body){toast(t("enterNote"));return;}
+ data.notes.push({title:title||t("noteTitle"),body});
+ save();
+ document.getElementById("noteTitle").value="";
+ document.getElementById("noteText").value="";
+ renderNotes();
+ toast(t("saved"));
+ addXP(2);
+}
+
+function renderNotes(){
+ const el=document.getElementById("notesList");
+ el.replaceChildren();
+ if(!data.notes.length){el.textContent=t("noNotes");return;}
+ data.notes.forEach((n,i)=>{
+  const div=document.createElement("div");div.className="item";
+  const h=document.createElement("b");h.textContent=n.title;
+  const p=document.createElement("p");p.textContent=n.body;
+  const b=document.createElement("button");
+  b.className="btn red";b.textContent=t("deleted");
+  b.onclick=()=>{data.notes.splice(i,1);save();renderNotes();toast(t("deleted"));};
+  div.append(h,p,b);el.append(div);
+ });
+}
+
+/* DAILY PLANNER */
+
+function addTask(){
+ const value=document.getElementById("taskText").value.trim();
+ const date=document.getElementById("taskDate").value;
+ if(!value){toast(t("enterTask"));return;}
+ data.tasks.push({value,date,done:false});
+ save();
+ document.getElementById("taskText").value="";
+ renderTasks();
+ toast(t("saved"));
+}
+
+function renderTasks(){
+ const el=document.getElementById("tasksList");
+ el.replaceChildren();
+ if(!data.tasks.length){el.textContent=t("noTasks");return;}
+ data.tasks.forEach((task,i)=>{
+  const div=document.createElement("div");div.className="item";
+  const check=document.createElement("input");
+  check.type="checkbox";check.style.width="auto";check.checked=task.done;
+  check.onchange=()=>{
+   const wasDone=task.done;
+   task.done=check.checked;save();renderTasks();
+   if(task.done&&!wasDone){addXP(5);toast(t("taskDone"));}
+  };
+  const label=document.createElement("span");
+  label.textContent=" "+task.value+(task.date?" • "+task.date:"");
+  if(task.done)label.style.textDecoration="line-through";
+  const del=document.createElement("button");
+  del.className="btn red";del.textContent="×";
+  del.onclick=()=>{data.tasks.splice(i,1);save();renderTasks();toast(t("deleted"));};
+  div.append(check,label,del);el.append(div);
+ });
+}
+
+/* GOALS */
+
+function addGoal(){
+ const value=document.getElementById("goalText").value.trim();
+ if(!value){toast(t("enterGoal"));return;}
+ data.goals.push({value,done:false});
+ save();
+ document.getElementById("goalText").value="";
+ renderGoals();
+ toast(t("saved"));
+}
+
+function renderGoals(){
+ const el=document.getElementById("goalsList");
+ el.replaceChildren();
+ if(!data.goals.length){el.textContent=t("noGoals");return;}
+ data.goals.forEach((goal,i)=>{
+  const div=document.createElement("div");div.className="item";
+  const check=document.createElement("input");
+  check.type="checkbox";check.style.width="auto";check.checked=goal.done;
+  check.onchange=()=>{
+   const wasDone=goal.done;
+   goal.done=check.checked;save();renderGoals();
+   if(goal.done&&!wasDone){addXP(10);toast(t("goalDone"));}
+  };
+  const span=document.createElement("span");span.textContent=" "+goal.value;
+  if(goal.done)span.style.textDecoration="line-through";
+  const del=document.createElement("button");
+  del.className="btn red";del.textContent="×";
+  del.onclick=()=>{data.goals.splice(i,1);save();renderGoals();toast(t("deleted"));};
+  div.append(check,span,del);el.append(div);
+ });
+}
+
+/* SAFE BASIC CALCULATOR */
+
+function calculate(){
+ const input=document.getElementById("calcInput").value.trim();
+ const output=document.getElementById("calcResult");
+ if(!input||!/^[0-9+\-*/().%\s]+$/.test(input)){
+  output.textContent=t("invalid");return;
+ }
+ try{
+  const tokens=input.match(/\d*\.?\d+|[()+\-*/%]/g);
+  if(!tokens||tokens.join("")!==input.replace(/\s/g,"")){
+   output.textContent=t("invalid");return;
+  }
+  let pos=0;
+  function expression(){
+   let value=term();
+   while(tokens[pos]==="+"||tokens[pos]==="-"){
+    const op=tokens[pos++];
+    const right=term();
+    value=op==="+"?value+right:value-right;
+   }
+   return value;
+  }
+  function term(){
+   let value=factor();
+   while(["*","/","%"].includes(tokens[pos])){
+    const op=tokens[pos++];
+    const right=factor();
+    if((op==="/"||op==="%")&&right===0)throw Error();
+    value=op==="*"?value*right:op==="/"?value/right:value%right;
+   }
+   return value;
+  }
+  function factor(){
+   if(tokens[pos]==="+"){pos++;return factor();}
+   if(tokens[pos]==="-"){pos++;return -factor();}
+   if(tokens[pos]==="("){
+    pos++;const value=expression();
+    if(tokens[pos]!==")")throw Error();
+    pos++;return value;
+   }
+   const token=tokens[pos++];
+   if(token===undefined||!/^(\d+\.?\d*|\.\d+)$/.test(token))throw Error();
+   return Number(token);
+  }
+  const result=expression();
+  if(pos!==tokens.length||!Number.isFinite(result))throw Error();
+  output.textContent=t("result")+result;
+ }catch(e){output.textContent=t("invalid");}
+}
+
+/* UNIT CONVERTER */
+
+function convert(){
+ const raw=document.getElementById("convertValue").value;
+ if(raw.trim()===""){document.getElementById("convertResult").textContent=t("enterNumber");return;}
+ const v=Number(raw);
+ if(!Number.isFinite(v))return;
+ const type=document.getElementById("convertType").value;
+ const formulas={
+  km:[v=>v*.621371," miles"],
+  mi:[v=>v*1.60934," km"],
+  kg:[v=>v*2.20462," lb"],
+  lb:[v=>v/2.20462," kg"],
+  c:[v=>v*9/5+32," °F"],
+  f:[v=>(v-32)*5/9," °C"]
+ };
+ document.getElementById("convertResult").textContent=
+ formulas[type][0](v).toFixed(2)+formulas[type][1];
+}
+
+/* KNOWLEDGE HUB */
+
+const facts=[
+"Octopuses have three hearts.",
+"The Moon moves slowly away from Earth.",
+"Plants use sunlight to make their food.",
+"Jupiter is the largest planet in our solar system.",
+"Bees help many plants reproduce through pollination.",
+"Earth has one natural moon.",
+"Water can exist as a solid, liquid and gas.",
+"Some bamboo species grow very quickly.",
+"Sound travels faster through water than through air.",
+"Saturn is famous for its beautiful ring system."
+];
+let factIndex=0;
+function newFact(){
+ factIndex=(factIndex+1)%facts.length;
+ document.getElementById("fact").textContent=facts[factIndex];
+}
+
+/* LANGUAGE GAMES */
+
+const vocabulary={
+es:[
+["Hola","Hello","Goodbye","Thank you","Water"],
+["Gracias","Thank you","Hello","School","Friend"],
+["Agua","Water","Book","House","Food"],
+["Amigo","Friend","Teacher","Water","Goodbye"],
+["Casa","House","School","Book","Hello"]
+],
+fr:[
+["Bonjour","Hello","Goodbye","Water","School"],
+["Merci","Thank you","House","Friend","Book"],
+["Eau","Water","Food","Hello","Teacher"],
+["Ami","Friend","School","Goodbye","Water"],
+["Maison","House","Book","Food","Teacher"]
+],
+de:[
+["Hallo","Hello","Goodbye","Water","School"],
+["Danke","Thank you","Friend","House","Book"],
+["Wasser","Water","Food","Hello","Teacher"],
+["Freund","Friend","School","Water","Goodbye"],
+["Haus","House","Book","Food","Teacher"]
+],
+ja:[
+["こんにちは","Hello","Goodbye","Water","School"],
+["ありがとう","Thank you","House","Book","Food"],
+["水","Water","Friend","School","Teacher"],
+["友達","Friend","Water","Goodbye","Book"],
+["家","House","Food","Hello","Teacher"]
+],
+ko:[
+["안녕하세요","Hello","Goodbye","Water","School"],
+["감사합니다","Thank you","House","Book","Food"],
+["물","Water","Friend","School","Teacher"],
+["친구","Friend","Water","Goodbye","Book"],
+["집","House","Food","Hello","Teacher"]
+],
+hi:[
+["नमस्ते","Hello","Goodbye","Water","School"],
+["धन्यवाद","Thank you","Hello","House","Book"],
+["पानी","Water","Friend","School","Teacher"],
+["दोस्त","Friend","Water","Goodbye","Book"],
+["घर","House","Food","Hello","Teacher"]
+],
+en:[
+["Hello","नमस्ते","पानी","धन्यवाद","घर"],
+["Thank you","धन्यवाद","नमस्ते","घर","पानी"],
+["Water","पानी","दोस्त","घर","नमस्ते"],
+["Friend","दोस्त","पानी","घर","नमस्ते"],
+["House","घर","पानी","दोस्त","धन्यवाद"]
+],
+pa:[
+["ਸਤ ਸ੍ਰੀ ਅਕਾਲ","Hello","Water","Goodbye","House"],
+["ਧੰਨਵਾਦ","Thank you","Hello","House","Water"],
+["ਪਾਣੀ","Water","Friend","Book","Hello"],
+["ਦੋਸਤ","Friend","Water","House","Thank you"],
+["ਘਰ","House","School","Friend","Water"]
+],
+it:[
+["Ciao","Hello","Goodbye","Water","School"],
+["Grazie","Thank you","House","Friend","Book"],
+["Acqua","Water","Food","Hello","Teacher"],
+["Amico","Friend","School","Water","Goodbye"],
+["Casa","House","Book","Food","Teacher"]
+],
+ar:[
+["مرحبا","Hello","Goodbye","Water","School"],
+["شكرا","Thank you","House","Friend","Book"],
+["ماء","Water","Food","Hello","Teacher"],
+["صديق","Friend","School","Water","Goodbye"],
+["بيت","House","Book","Food","Teacher"]
+]
+};
+
+function resetGame(){
+ questionIndex=0;score=0;answered=false;
+ document.getElementById("score").textContent=score;
+ document.getElementById("gameFeedback").textContent="";
+ renderQuestion();
+}
+
+function renderQuestion(){
+ const course=document.getElementById("course").value;
+ const list=vocabulary[course]||vocabulary.es;
+ const item=list[questionIndex];
+ document.getElementById("questionCount").textContent=
+  t("question")+" "+(questionIndex+1)+" / "+list.length;
+ document.getElementById("question").textContent=item[0];
+ document.getElementById("gameFeedback").textContent="";
+ document.getElementById("nextBtn").disabled=true;
+ const answers=document.getElementById("answers");
+ answers.replaceChildren();
+ const options=[item[1],...item.slice(2)].sort(()=>Math.random()-.5);
+ options.forEach(option=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.textContent=option;
+  b.onclick=()=>checkAnswer(b,option,item[1]);
+  answers.append(b);
+ });
+ answered=false;
+}
+
+function checkAnswer(button,choice,correct){
+ if(answered)return;
+ answered=true;
+ const buttons=document.querySelectorAll("#answers button");
+ buttons.forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===correct)b.classList.add("correct");
+ });
+ if(choice===correct){
+  score+=10;
+  document.getElementById("score").textContent=score;
+  document.getElementById("gameFeedback").textContent=t("correct");
+  addXP(10);
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("gameFeedback").textContent=t("wrong")+correct;
+ }
+ document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ const list=vocabulary[document.getElementById("course").value]||vocabulary.es;
+ if(questionIndex<list.length-1){
+  questionIndex++;
+  renderQuestion();
+ }else{
+  document.getElementById("question").textContent=t("finished");
+  document.getElementById("answers").replaceChildren();
+  document.getElementById("questionCount").textContent="";
+  document.getElementById("gameFeedback").textContent=
+   t("gameScore")+": "+score;
+  document.getElementById("nextBtn").disabled=true;
+ }
+}
+
+/* RENDER SAVED INFORMATION */
+
+function renderAll(){
+ updateHome();
+ renderNotes();
+ renderTasks();
+ renderGoals();
+ document.getElementById("fact").textContent=facts[factIndex];
+}
+
+/* INITIALISE */
+
+function initialise(){
+ if(data.name&&data.language){
+  lang=data.language;
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  translateScreen();
+  renderAll();
+  showPage("home");
+ }else{
+  document.getElementById("welcome").classList.remove("hidden");
+  document.getElementById("app").classList.add("hidden");
+ }
+}
+initialise();
+</script>
+</body>
+</html>
