@@ -336,7 +336,20 @@ function next(){
  index++;
  show();
 }
+// LingoWorld Progress Saving
+function saveProgress() {
+  localStorage.setItem("lingoXP", xp);
+  localStorage.setItem("lingoCoins", coins);
+  localStorage.setItem("lingoLevel", level);
+}
 
+function loadProgress() {
+  xp = Number(localStorage.getItem("lingoXP")) || 0;
+  coins = Number(localStorage.getItem("lingoCoins")) || 0;
+  level = Number(localStorage.getItem("lingoLevel")) || 1;
+}
+
+loadProgress();
 </script>
 </body>
 </html>
