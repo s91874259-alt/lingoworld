@@ -4,963 +4,431 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6657d9">
 <title>LearnNest - Learn and Play</title>
-
 <style>
-:root {
-  --primary:#6657d9;
-  --secondary:#eeeaff;
-  --dark:#252747;
-  --bg:#f5f5ff;
-  --white:#fff;
-  --green:#16a36a;
-  --red:#e65365;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--dark);
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5ff;color:#252747}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-header{
-  background:var(--primary);
-  color:white;
-  padding:17px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:sticky;
-  top:0;
-  z-index:5;
-}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:#6658d3;color:white}
+button:disabled{opacity:.6;cursor:not-allowed}
+input,select,textarea{padding:12px;border:1px solid #d9d9e8;border-radius:10px;width:100%;margin:6px 0;background:white;color:#252747}
+header{background:#6658d3;color:white;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo{font-size:22px;font-weight:bold}
-.logo span{font-size:27px}
-.container{max-width:1050px;margin:auto;padding:20px}
-.welcome{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  background:linear-gradient(140deg,#e7e3ff,#fff5f5);
-}
-.welcome-card{
-  background:white;
-  padding:30px;
-  width:100%;
-  max-width:430px;
-  text-align:center;
-  border-radius:24px;
-  box-shadow:0 10px 35px #39316b18;
-}
-.owl{font-size:75px}
-h1{margin:8px 0;color:var(--primary)}
-input,select,textarea{
-  width:100%;
-  padding:13px;
-  border:1px solid #ddd;
-  border-radius:11px;
-  margin:7px 0;
-  background:white;
-  color:var(--dark);
-}
-button{
-  border:0;
-  padding:12px 17px;
-  border-radius:11px;
-  background:var(--primary);
-  color:white;
-  font-weight:bold;
-}
-button:hover{filter:brightness(.95)}
-button.secondary{
-  background:var(--secondary);
-  color:var(--primary);
-}
-button.green{background:var(--green)}
-button.red{background:var(--red)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.card{
-  background:white;
-  padding:19px;
-  border-radius:17px;
-  margin:12px 0;
-  box-shadow:0 3px 15px #2820520b;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:12px;
-}
-.tile{
-  background:white;
-  border:1px solid #eee;
-  border-radius:16px;
-  padding:19px 12px;
-  text-align:center;
-  cursor:pointer;
-  min-height:115px;
-}
-.tile:hover{border-color:var(--primary);transform:translateY(-2px)}
-.tile .emoji{font-size:30px;display:block;margin-bottom:9px}
-.nav{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  padding:12px;
-  background:white;
-  position:sticky;
-  top:58px;
-  z-index:4;
-  box-shadow:0 2px 8px #00000008;
-}
-.nav button{font-size:13px;padding:10px}
-.nav button.active{background:var(--primary);color:white}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat{flex:1;min-width:100px;background:var(--secondary);padding:14px;border-radius:13px}
-.stat strong{font-size:23px;display:block;color:var(--primary)}
-.option{
-  display:block;
-  width:100%;
-  margin:9px 0;
-  text-align:left;
-  background:#f0efff;
-  color:var(--dark);
-  border:2px solid transparent;
-}
-.option.correct{background:#d9f8e9;border-color:var(--green)}
-.option.wrong{background:#ffe1e5;border-color:var(--red)}
-.question{font-size:19px;font-weight:bold;line-height:1.5}
-.feedback{padding:12px;border-radius:10px;margin:12px 0}
-.good{background:#dcf8e9;color:#087448}
-.bad{background:#ffe3e7;color:#a72e40}
-.small{font-size:13px;color:#777}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-footer{text-align:center;color:#888;font-size:12px;padding:25px}
-#gameArea{max-width:650px;margin:auto}
-.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.memory-card{
-  min-height:65px;font-size:25px;
-  background:#eeeaff;color:var(--primary);
-}
-.memory-card.open{background:#fff0d9}
-.note-item,.task-item{
-  padding:12px;background:#f7f6ff;border-radius:10px;margin:8px 0;
-  display:flex;justify-content:space-between;gap:8px;align-items:center;
-}
-.task-item.done{text-decoration:line-through;opacity:.55}
-@media(max-width:520px){
-  .container{padding:13px}
-  .welcome-card{padding:22px}
-  .nav{top:58px}
-  .nav button{flex:1}
-}
+.container{max-width:950px;margin:auto;padding:18px}
+.card{background:white;border-radius:17px;padding:18px;margin:12px 0;box-shadow:0 3px 14px #25274710}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{background:white;color:#252747;border:1px solid #e7e6f4;padding:18px;text-align:left;min-height:110px}
+.tile span{font-size:26px;display:block;margin-bottom:10px}
+h2{font-size:21px}
+.small{color:#777;font-size:13px}
+.hidden{display:none!important}
+.center{text-align:center}
+.biglogo{font-size:65px}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:#eeeefe;color:#252747}
+.option:disabled{opacity:.8}
+.good{background:#e1f8e9;color:#176b39;padding:12px;border-radius:10px}
+.bad{background:#ffe8e8;color:#a52b2b;padding:12px;border-radius:10px}
+.progress{height:10px;background:#e8e7f5;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#6658d3;width:0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:white}
+nav button{white-space:nowrap;font-size:13px}
+footer{text-align:center;padding:25px;color:#777}
+a{color:#6658d3}
 </style>
 </head>
-
 <body>
 
-<!-- WELCOME SCREEN -->
-<section id="welcome" class="welcome">
-  <div class="welcome-card">
-    <div class="owl">🦉</div>
-    <h1>LearnNest</h1>
-    <p id="welcomeTag">Learn something new every day!</p>
-
-    <input id="studentName" placeholder="Enter your name">
-
-    <label id="languageLabel">Choose your language</label>
-    <select id="languageSelect">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-      <option value="pa">ਪੰਜਾਬੀ</option>
-    </select>
-
-    <label id="classLabel">Choose your class</label>
-    <select id="classSelect">
-      <option value="1">Class 1</option>
-      <option value="2">Class 2</option>
-      <option value="3">Class 3</option>
-      <option value="4">Class 4</option>
-      <option value="5">Class 5</option>
-      <option value="6">Class 6</option>
-      <option value="7">Class 7</option>
-      <option value="8">Class 8</option>
-      <option value="9">Class 9</option>
-      <option value="10">Class 10</option>
-      <option value="11">Class 11</option>
-      <option value="12">Class 12</option>
-      <option value="adult">Adult / General Learning</option>
-    </select>
-
-    <button style="width:100%;margin-top:15px" onclick="startApp()" id="startBtn">
-      Start Learning 🚀
-    </button>
-    <p class="small">Learn • Play • Grow</p>
-  </div>
+<section id="welcome" class="container center">
+<div class="card" style="margin-top:45px">
+<div class="biglogo">🦉</div>
+<h1>Welcome to LearnNest!</h1>
+<p>Learn something new. Play. Grow.</p>
+<input id="userName" placeholder="Enter your name">
+<select id="userLanguage">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+</select>
+<select id="userClass">
+<option value="1">Class 1</option><option value="2">Class 2</option>
+<option value="3">Class 3</option><option value="4">Class 4</option>
+<option value="5">Class 5</option><option value="6">Class 6</option>
+<option value="7">Class 7</option><option value="8">Class 8</option>
+<option value="9">Class 9</option><option value="10">Class 10</option>
+<option value="11">Class 11</option><option value="12">Class 12</option>
+<option value="adult">Adult / General Learning</option>
+</select>
+<button style="width:100%;margin-top:10px" onclick="enterApp()">Start Learning 🚀</button>
+</div>
 </section>
 
-<!-- MAIN APP -->
 <div id="app" class="hidden">
 <header>
-  <div class="logo"><span>🦉</span> LearnNest</div>
-  <div id="headerUser">Hello!</div>
+<div class="logo">🦉 LearnNest</div>
+<div id="headerUser">Learner</div>
 </header>
-
-<nav class="nav">
-  <button class="active" onclick="showPage('home',this)" data-t="home">Home</button>
-  <button onclick="showPage('games',this)" data-t="games">Games</button>
-  <button onclick="showPage('notes',this)" data-t="notes">Notes</button>
-  <button onclick="showPage('planner',this)" data-t="planner">Planner</button>
-  <button onclick="showPage('tools',this)" data-t="tools">Tools</button>
-  <button onclick="showPage('knowledge',this)" data-t="knowledge">Knowledge</button>
-  <button onclick="showPage('settings',this)" data-t="settings">Settings</button>
+<nav>
+<button onclick="showPage('home')" data-en="Home" data-hi="होम" data-pa="ਮੁੱਖ ਪੰਨਾ">Home</button>
+<button onclick="showPage('games')" data-en="Games" data-hi="खेल" data-pa="ਖੇਡਾਂ">Games</button>
+<button onclick="showPage('notes')" data-en="Notes" data-hi="नोट्स" data-pa="ਨੋਟਸ">Notes</button>
+<button onclick="showPage('planner')" data-en="Planner" data-hi="योजना" data-pa="ਯੋਜਨਾ">Planner</button>
+<button onclick="showPage('tools')" data-en="Tools" data-hi="टूल्स" data-pa="ਟੂਲ">Tools</button>
+<button onclick="showPage('knowledge')" data-en="Knowledge" data-hi="ज्ञान" data-pa="ਗਿਆਨ">Knowledge</button>
+<button onclick="showPage('settings')" data-en="Settings" data-hi="सेटिंग्स" data-pa="ਸੈਟਿੰਗਾਂ">Settings</button>
 </nav>
 
 <main class="container">
-
-<!-- HOME -->
 <section id="home" class="page">
-  <h2 id="helloHeading">Welcome to LearnNest! 👋</h2>
-  <p id="homeSubtitle">Your learning journey starts here.</p>
-
-  <div class="stats">
-    <div class="stat"><strong id="pointsValue">0</strong><span data-t="points">Points</span></div>
-    <div class="stat"><strong id="levelValue">1</strong><span data-t="level">Level</span></div>
-    <div class="stat"><strong id="classValue">1</strong><span data-t="yourClass">Your class</span></div>
-  </div>
-
-  <h3 data-t="explore">Explore LearnNest</h3>
-  <div class="grid">
-    <div class="tile" onclick="showPage('games')"><span class="emoji">🎮</span><b data-t="games">Games</b></div>
-    <div class="tile" onclick="openCategory('Maths')"><span class="emoji">➗</span><b data-t="maths">Maths</b></div>
-    <div class="tile" onclick="openCategory('Science')"><span class="emoji">🔬</span><b data-t="science">Science</b></div>
-    <div class="tile" onclick="openCategory('GK')"><span class="emoji">🌍</span><b data-t="gk">General Knowledge</b></div>
-    <div class="tile" onclick="openCategory('English')"><span class="emoji">📚</span><b data-t="english">English</b></div>
-    <div class="tile" onclick="showPage('planner')"><span class="emoji">📅</span><b data-t="planner">Planner</b></div>
-  </div>
+<div class="card">
+<h2 id="welcomeText">Welcome to LearnNest!</h2>
+<p id="classText"></p>
+<div class="grid">
+<div><h2 id="points">0</h2><p class="small">⭐ Points</p></div>
+<div><h2 id="level">1</h2><p class="small">🏆 Level</p></div>
+<div><h2 id="gamesPlayed">0</h2><p class="small">🎮 Games played</p></div>
+</div>
+<div class="progress"><div id="xpBar"></div></div>
+</div>
+<h2>Explore LearnNest</h2>
+<div class="grid">
+<button class="tile" onclick="showPage('games')"><span>🎮</span>Learning Games</button>
+<button class="tile" onclick="showPage('notes')"><span>📝</span>My Notes</button>
+<button class="tile" onclick="showPage('planner')"><span>📅</span>Study Planner</button>
+<button class="tile" onclick="showPage('tools')"><span>🧮</span>Study Tools</button>
+<button class="tile" onclick="showPage('knowledge')"><span>💡</span>Knowledge Hub</button>
+</div>
 </section>
 
-<!-- GAMES -->
 <section id="games" class="page hidden">
-  <h2 data-t="chooseGame">Choose a learning game</h2>
-  <p data-t="gameIntro">Learn through fun activities.</p>
-
-  <div class="card">
-    <label data-t="category">Subject</label>
-    <select id="categorySelect">
-      <option value="All">All Subjects</option>
-      <option value="Maths">Maths</option>
-      <option value="Science">Science</option>
-      <option value="GK">General Knowledge</option>
-      <option value="English">English</option>
-    </select>
-    <label data-t="difficulty">Difficulty</label>
-    <select id="difficultySelect">
-      <option value="Easy">Easy</option>
-      <option value="Medium">Medium</option>
-      <option value="Hard">Hard</option>
-    </select>
-  </div>
-
-  <div class="grid">
-    <div class="tile" onclick="startGame('quiz')"><span class="emoji">🧠</span><b data-t="quiz">Quick Quiz</b></div>
-    <div class="tile" onclick="startGame('truefalse')"><span class="emoji">✅</span><b data-t="truefalse">True or False</b></div>
-    <div class="tile" onclick="startGame('spelling')"><span class="emoji">🔤</span><b data-t="spelling">Spelling Challenge</b></div>
-    <div class="tile" onclick="startGame('match')"><span class="emoji">🔗</span><b data-t="match">Match the Answer</b></div>
-    <div class="tile" onclick="startGame('memory')"><span class="emoji">🃏</span><b data-t="memory">Memory Cards</b></div>
-    <div class="tile" onclick="startGame('sentence')"><span class="emoji">✍️</span><b data-t="sentence">Sentence Builder</b></div>
-    <div class="tile" onclick="startGame('rapid')"><span class="emoji">⚡</span><b data-t="rapid">Rapid Fire</b></div>
-    <div class="tile" onclick="startGame('listen')"><span class="emoji">🔊</span><b data-t="listen">Listen and Choose</b></div>
-  </div>
-
-  <div id="gameArea" class="card hidden">
-    <div class="row">
-      <h3 id="gameTitle">Game</h3>
-      <button class="secondary" onclick="exitGame()" data-t="exit">Exit</button>
-    </div>
-    <p id="gameProgress" class="small"></p>
-    <div id="gameContent"></div>
-    <div id="gameFeedback"></div>
-    <button id="nextBtn" class="hidden" onclick="nextQuestion()" data-t="next">Next</button>
-  </div>
+<h2>🎮 Learning Games</h2>
+<div class="card">
+<label>Choose subject</label>
+<select id="subject">
+<option>Maths</option><option>Science</option><option>GK</option><option>English</option>
+</select>
+<label>Choose difficulty</label>
+<select id="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select>
+</div>
+<div class="grid" id="gameList"></div>
 </section>
 
-<!-- NOTES -->
+<section id="gameArea" class="page hidden">
+<button onclick="showPage('games')">← Back to Games</button>
+<div class="card">
+<h2 id="gameTitle">Game</h2>
+<p id="gameProgress"></p>
+<div id="gameContent"></div>
+<div id="gameFeedback"></div>
+<button id="nextBtn" class="hidden" onclick="nextQuestion()">Next →</button>
+</div>
+</section>
+
 <section id="notes" class="page hidden">
-  <h2 data-t="myNotes">My Notes 📝</h2>
-  <div class="card">
-    <input id="noteTitle" placeholder="Note title">
-    <textarea id="noteText" rows="5" placeholder="Write your notes here..."></textarea>
-    <button onclick="saveNote()" data-t="saveNote">Save Note</button>
-  </div>
-  <div id="notesList"></div>
+<h2>📝 My Notes</h2>
+<div class="card">
+<input id="noteTitle" placeholder="Note title">
+<textarea id="noteText" rows="5" placeholder="Write your notes here..."></textarea>
+<button onclick="saveNote()">Save Note</button>
+</div>
+<div id="notesList"></div>
 </section>
 
-<!-- PLANNER -->
 <section id="planner" class="page hidden">
-  <h2 data-t="studyPlanner">Study Planner 📅</h2>
-  <div class="card">
-    <input id="taskInput" placeholder="What do you want to study?">
-    <input id="taskDate" type="date">
-    <button onclick="addTask()" data-t="addTask">Add Task</button>
-  </div>
-  <div id="tasksList"></div>
+<h2>📅 Study Planner</h2>
+<div class="card">
+<input id="taskInput" placeholder="Enter your task">
+<input id="taskDate" type="date">
+<button onclick="addTask()">Add Task</button>
+</div>
+<div id="taskList"></div>
 </section>
 
-<!-- TOOLS -->
 <section id="tools" class="page hidden">
-  <h2 data-t="learningTools">Learning Tools 🧰</h2>
-  <div class="card">
-    <h3 data-t="calculator">Calculator</h3>
-    <input id="calcInput" placeholder="Example: (12 + 5) * 2">
-    <button onclick="calculate()" data-t="calculate">Calculate</button>
-    <p id="calcResult"></p>
-  </div>
-  <div class="card">
-    <h3 data-t="unitConverter">Unit Converter</h3>
-    <input id="convertValue" type="number" placeholder="Enter value">
-    <select id="convertType">
-      <option value="km">Kilometres to metres</option>
-      <option value="m">Metres to centimetres</option>
-      <option value="kg">Kilograms to grams</option>
-      <option value="cm">Centimetres to metres</option>
-      <option value="c">Celsius to Fahrenheit</option>
-      <option value="f">Fahrenheit to Celsius</option>
-    </select>
-    <button onclick="convertUnit()" data-t="convert">Convert</button>
-    <p id="convertResult"></p>
-  </div>
+<h2>🧮 Study Tools</h2>
+<div class="card">
+<h3>Calculator</h3>
+<input id="calcInput" placeholder="Example: 25+10*2">
+<button onclick="calculate()">Calculate</button>
+<p id="calcResult"></p>
+</div>
+<div class="card">
+<h3>Unit Converter</h3>
+<input id="convertValue" type="number" placeholder="Enter value">
+<select id="convertType">
+<option value="km">Kilometres to metres</option>
+<option value="m">Metres to centimetres</option>
+<option value="kg">Kilograms to grams</option>
+<option value="cm">Centimetres to metres</option>
+<option value="g">Grams to kilograms</option>
+<option value="c">Celsius to Fahrenheit</option>
+</select>
+<button onclick="convertUnit()">Convert</button>
+<p id="convertResult"></p>
+</div>
 </section>
 
-<!-- KNOWLEDGE -->
 <section id="knowledge" class="page hidden">
-  <h2 data-t="knowledgeHub">Knowledge Hub 🌍</h2>
-  <div class="grid">
-    <div class="tile" onclick="showFacts('Science')"><span class="emoji">🔬</span><b data-t="scienceFacts">Science Facts</b></div>
-    <div class="tile" onclick="showFacts('India')"><span class="emoji">🇮🇳</span><b data-t="indiaFacts">India Facts</b></div>
-    <div class="tile" onclick="showFacts('World')"><span class="emoji">🌎</span><b data-t="worldFacts">World Facts</b></div>
-    <div class="tile" onclick="showFacts('Nature')"><span class="emoji">🌱</span><b data-t="natureFacts">Nature Facts</b></div>
-  </div>
-  <div id="factsArea" class="card hidden"></div>
+<h2>💡 Knowledge Hub</h2>
+<div class="card"><h3>Did you know?</h3><p id="factText">The Sun is a star.</p><button onclick="newFact()">Show another fact</button></div>
+<div class="card">
+<h3>Word of the Day</h3>
+<h2 id="wordText">Curious</h2>
+<p id="wordMeaning">Eager to learn or know something.</p>
+<button onclick="newWord()">New word</button>
+</div>
 </section>
 
-<!-- SETTINGS -->
 <section id="settings" class="page hidden">
-  <h2 data-t="settings">Settings ⚙️</h2>
-  <div class="card">
-    <label data-t="yourName">Your name</label>
-    <input id="settingName">
-    <label data-t="chooseLanguage">App language</label>
-    <select id="settingLanguage" onchange="changeLanguage(this.value)">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-      <option value="pa">ਪੰਜਾਬੀ</option>
-    </select>
-    <label data-t="yourClass">Your class</label>
-    <select id="settingClass">
-      <option value="1">Class 1</option><option value="2">Class 2</option>
-      <option value="3">Class 3</option><option value="4">Class 4</option>
-      <option value="5">Class 5</option><option value="6">Class 6</option>
-      <option value="7">Class 7</option><option value="8">Class 8</option>
-      <option value="9">Class 9</option><option value="10">Class 10</option>
-      <option value="11">Class 11</option><option value="12">Class 12</option>
-      <option value="adult">Adult / General Learning</option>
-    </select>
-    <button onclick="saveSettings()" data-t="saveChanges">Save Changes</button>
-  </div>
-  <div class="card">
-    <h3 data-t="about">About LearnNest</h3>
-    <p data-t="aboutText">LearnNest makes learning fun through games, notes and useful tools.</p>
-    <p class="small">Version 2.0</p>
-  </div>
+<h2>⚙️ Settings</h2>
+<div class="card">
+<label>Your name</label><input id="settingName">
+<label>App language</label>
+<select id="settingLanguage" onchange="changeLanguage(this.value)">
+<option value="en">English</option><option value="hi">Hindi</option><option value="pa">Punjabi</option>
+</select>
+<button onclick="saveSettings()">Save Settings</button>
+</div>
+<div class="card">
+<h3>About LearnNest</h3>
+<p>LearnNest makes learning enjoyable through games, notes and useful study tools.</p>
+</div>
 </section>
-
 </main>
-<footer>🦉 LearnNest — Learn • Play • Grow</footer>
+<footer>🦉 LearnNest — Learn, Play and Grow!</footer>
 </div>
 
 <script>
-/* TRANSLATIONS */
 const translations={
-en:{
-home:"Home",games:"Games",notes:"Notes",planner:"Planner",tools:"Tools",
-knowledge:"Knowledge",settings:"Settings",points:"Points",level:"Level",
-yourClass:"Your class",explore:"Explore LearnNest",maths:"Maths",
-science:"Science",gk:"General Knowledge",english:"English",
-chooseGame:"Choose a learning game",gameIntro:"Learn through fun activities.",
-category:"Subject",difficulty:"Difficulty",quiz:"Quick Quiz",
-truefalse:"True or False",spelling:"Spelling Challenge",match:"Match the Answer",
-memory:"Memory Cards",sentence:"Sentence Builder",rapid:"Rapid Fire",
-listen:"Listen and Choose",exit:"Exit",next:"Next",myNotes:"My Notes",
-saveNote:"Save Note",studyPlanner:"Study Planner",addTask:"Add Task",
-learningTools:"Learning Tools",calculator:"Calculator",calculate:"Calculate",
-unitConverter:"Unit Converter",convert:"Convert",knowledgeHub:"Knowledge Hub",
-scienceFacts:"Science Facts",indiaFacts:"India Facts",worldFacts:"World Facts",
-natureFacts:"Nature Facts",yourName:"Your name",chooseLanguage:"App language",
-saveChanges:"Save Changes",about:"About LearnNest",
-aboutText:"LearnNest makes learning fun through games, notes and useful tools.",
-correct:"Correct! Well done!",incorrect:"Not quite. The correct answer is: ",
-finished:"Game completed!",score:"Your score",startAgain:"Play Again",
-noQuestions:"No questions available.",delete:"Delete",saved:"Saved!",
-taskDone:"Completed",welcome:"Welcome",subject:"Subject",question:"Question",
-all:"All Subjects",easy:"Easy",medium:"Medium",hard:"Hard",
-listenPrompt:"Listen to the word and choose its spelling.",
-matchPrompt:"Choose the correct answer.",memoryPrompt:"Find matching pairs.",
-sentencePrompt:"Arrange the words to make a sentence.",
-noNotes:"No notes yet.",noTasks:"No tasks yet.",answer:"Answer",
-gameOver:"Great effort!",className:"Class",adult:"Adult / General Learning"
-},
-hi:{
-home:"होम",games:"खेल",notes:"नोट्स",planner:"प्लानर",tools:"टूल्स",
-knowledge:"ज्ञान",settings:"सेटिंग्स",points:"अंक",level:"स्तर",
-yourClass:"आपकी कक्षा",explore:"LearnNest देखें",maths:"गणित",
-science:"विज्ञान",gk:"सामान्य ज्ञान",english:"अंग्रेज़ी",
-chooseGame:"सीखने का खेल चुनें",gameIntro:"खेल-खेल में सीखें।",
-category:"विषय",difficulty:"कठिनाई",quiz:"क्विक क्विज़",
-truefalse:"सही या गलत",spelling:"वर्तनी चुनौती",match:"सही उत्तर मिलाएँ",
-memory:"मेमोरी कार्ड",sentence:"वाक्य बनाएँ",rapid:"तेज़ सवाल",
-listen:"सुनें और चुनें",exit:"बाहर जाएँ",next:"अगला",myNotes:"मेरे नोट्स",
-saveNote:"नोट सेव करें",studyPlanner:"पढ़ाई प्लानर",addTask:"कार्य जोड़ें",
-learningTools:"सीखने के टूल्स",calculator:"कैलकुलेटर",calculate:"गणना करें",
-unitConverter:"इकाई बदलें",convert:"बदलें",knowledgeHub:"ज्ञान केंद्र",
-scienceFacts:"विज्ञान तथ्य",indiaFacts:"भारत के तथ्य",worldFacts:"दुनिया के तथ्य",
-natureFacts:"प्रकृति के तथ्य",yourName:"आपका नाम",chooseLanguage:"ऐप की भाषा",
-saveChanges:"बदलाव सेव करें",about:"LearnNest के बारे में",
-aboutText:"LearnNest खेलों, नोट्स और उपयोगी टूल्स से सीखना मज़ेदार बनाता है।",
-correct:"बिल्कुल सही! शाबाश!",incorrect:"सही उत्तर है: ",
-finished:"खेल पूरा हुआ!",score:"आपका स्कोर",startAgain:"फिर खेलें",
-noQuestions:"अभी सवाल उपलब्ध नहीं हैं।",delete:"हटाएँ",saved:"सेव हो गया!",
-taskDone:"पूरा हुआ",welcome:"स्वागत है",subject:"विषय",question:"सवाल",
-all:"सभी विषय",easy:"आसान",medium:"मध्यम",hard:"कठिन",
-listenPrompt:"शब्द सुनें और सही वर्तनी चुनें।",
-matchPrompt:"सही उत्तर चुनें।",memoryPrompt:"एक जैसे कार्ड ढूँढें।",
-sentencePrompt:"शब्दों को सही क्रम में लगाएँ।",
-noNotes:"अभी कोई नोट नहीं।",noTasks:"अभी कोई कार्य नहीं।",answer:"उत्तर",
-gameOver:"बहुत अच्छा प्रयास!",className:"कक्षा",adult:"वयस्क / सामान्य शिक्षा"
-},
-pa:{
-home:"ਮੁੱਖ ਪੰਨਾ",games:"ਖੇਡਾਂ",notes:"ਨੋਟਸ",planner:"ਪਲੈਨਰ",tools:"ਟੂਲ",
-knowledge:"ਗਿਆਨ",settings:"ਸੈਟਿੰਗਾਂ",points:"ਅੰਕ",level:"ਪੱਧਰ",
-yourClass:"ਤੁਹਾਡੀ ਜਮਾਤ",explore:"LearnNest ਵੇਖੋ",maths:"ਗਣਿਤ",
-science:"ਵਿਗਿਆਨ",gk:"ਆਮ ਗਿਆਨ",english:"ਅੰਗਰੇਜ਼ੀ",
-chooseGame:"ਸਿੱਖਣ ਲਈ ਖੇਡ ਚੁਣੋ",gameIntro:"ਖੇਡਾਂ ਰਾਹੀਂ ਸਿੱਖੋ।",
-category:"ਵਿਸ਼ਾ",difficulty:"ਔਖਿਆਈ",quiz:"ਛੋਟੀ ਕੁਇਜ਼",
-truefalse:"ਸਹੀ ਜਾਂ ਗਲਤ",spelling:"ਸ਼ਬਦ-ਜੋੜ ਚੁਣੌਤੀ",match:"ਸਹੀ ਜਵਾਬ ਮਿਲਾਓ",
-memory:"ਯਾਦਦਾਸ਼ਤ ਕਾਰਡ",sentence:"ਵਾਕ ਬਣਾਓ",rapid:"ਤੇਜ਼ ਸਵਾਲ",
-listen:"ਸੁਣੋ ਅਤੇ ਚੁਣੋ",exit:"ਬਾਹਰ ਜਾਓ",next:"ਅਗਲਾ",myNotes:"ਮੇਰੇ ਨੋਟਸ",
-saveNote:"ਨੋਟ ਸੇਵ ਕਰੋ",studyPlanner:"ਪੜ੍ਹਾਈ ਪਲੈਨਰ",addTask:"ਕੰਮ ਜੋੜੋ",
-learningTools:"ਸਿੱਖਣ ਦੇ ਟੂਲ",calculator:"ਕੈਲਕੁਲੇਟਰ",calculate:"ਹਿਸਾਬ ਕਰੋ",
-unitConverter:"ਇਕਾਈ ਬਦਲੋ",convert:"ਬਦਲੋ",knowledgeHub:"ਗਿਆਨ ਕੇਂਦਰ",
-scienceFacts:"ਵਿਗਿਆਨਕ ਤੱਥ",indiaFacts:"ਭਾਰਤ ਦੇ ਤੱਥ",worldFacts:"ਦੁਨੀਆ ਦੇ ਤੱਥ",
-natureFacts:"ਕੁਦਰਤ ਦੇ ਤੱਥ",yourName:"ਤੁਹਾਡਾ ਨਾਮ",chooseLanguage:"ਐਪ ਦੀ ਭਾਸ਼ਾ",
-saveChanges:"ਬਦਲਾਅ ਸੇਵ ਕਰੋ",about:"LearnNest ਬਾਰੇ",
-aboutText:"LearnNest ਖੇਡਾਂ, ਨੋਟਸ ਅਤੇ ਸਹਾਇਕ ਟੂਲਾਂ ਰਾਹੀਂ ਸਿੱਖਣਾ ਮਜ਼ੇਦਾਰ ਬਣਾਉਂਦਾ ਹੈ।",
-correct:"ਬਿਲਕੁਲ ਸਹੀ! ਸ਼ਾਬਾਸ਼!",incorrect:"ਸਹੀ ਜਵਾਬ ਹੈ: ",
-finished:"ਖੇਡ ਪੂਰੀ ਹੋ ਗਈ!",score:"ਤੁਹਾਡਾ ਸਕੋਰ",startAgain:"ਦੁਬਾਰਾ ਖੇਡੋ",
-noQuestions:"ਹਾਲੇ ਸਵਾਲ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।",delete:"ਮਿਟਾਓ",saved:"ਸੇਵ ਹੋ ਗਿਆ!",
-taskDone:"ਪੂਰਾ ਹੋਇਆ",welcome:"ਜੀ ਆਇਆਂ ਨੂੰ",subject:"ਵਿਸ਼ਾ",question:"ਸਵਾਲ",
-all:"ਸਾਰੇ ਵਿਸ਼ੇ",easy:"ਸੌਖਾ",medium:"ਦਰਮਿਆਨਾ",hard:"ਔਖਾ",
-listenPrompt:"ਸ਼ਬਦ ਸੁਣੋ ਅਤੇ ਸਹੀ ਸਪੈਲਿੰਗ ਚੁਣੋ।",
-matchPrompt:"ਸਹੀ ਜਵਾਬ ਚੁਣੋ।",memoryPrompt:"ਇੱਕੋ ਜਿਹੇ ਕਾਰਡ ਲੱਭੋ।",
-sentencePrompt:"ਸ਼ਬਦਾਂ ਨੂੰ ਸਹੀ ਕ੍ਰਮ ਵਿੱਚ ਲਗਾਓ।",
-noNotes:"ਹਾਲੇ ਕੋਈ ਨੋਟ ਨਹੀਂ।",noTasks:"ਹਾਲੇ ਕੋਈ ਕੰਮ ਨਹੀਂ।",answer:"ਜਵਾਬ",
-gameOver:"ਬਹੁਤ ਵਧੀਆ ਕੋਸ਼ਿਸ਼!",className:"ਜਮਾਤ",adult:"ਬਾਲਗ / ਆਮ ਸਿੱਖਿਆ"
-}
+en:{welcome:"Welcome to LearnNest!",correct:"Correct! 🎉",incorrect:"Not quite. ",true:"True",false:"False",finished:"Well done! Game completed.",points:"Points",next:"Next →"},
+hi:{welcome:"LearnNest में आपका स्वागत है!",correct:"सही जवाब! 🎉",incorrect:"सही जवाब नहीं। ",true:"सही",false:"गलत",finished:"बहुत अच्छा! खेल पूरा हुआ।",points:"अंक",next:"अगला →"},
+pa:{welcome:"LearnNest ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ!",correct:"ਸਹੀ ਜਵਾਬ! 🎉",incorrect:"ਸਹੀ ਜਵਾਬ ਨਹੀਂ। ",true:"ਸਹੀ",false:"ਗਲਤ",finished:"ਬਹੁਤ ਵਧੀਆ! ਖੇਡ ਪੂਰੀ ਹੋਈ।",points:"ਅੰਕ",next:"ਅਗਲਾ →"}
 };
-
-let lang="en",name="Learner",studentClass="1";
-let points=Number(localStorage.getItem("ln_points")||0);
-let notes=JSON.parse(localStorage.getItem("ln_notes")||"[]");
-let tasks=JSON.parse(localStorage.getItem("ln_tasks")||"[]");
-let gameQuestions=[],gameIndex=0,gameScore=0,gameType="",answered=false;
+let lang="en",name="Learner",userClass="1",points=0,gamesPlayed=0;
+let notes=[],tasks=[],gameQuestions=[],gameIndex=0,gameScore=0,gameType="",answered=false;
 let memoryCards=[],memorySelected=[],memoryPairs=0;
+const t=k=>(translations[lang]&&translations[lang][k])||translations.en[k]||k;
 
-function t(key){return (translations[lang]&&translations[lang][key])||translations.en[key]||key}
-function saveData(){
-  localStorage.setItem("ln_points",points);
-  localStorage.setItem("ln_notes",JSON.stringify(notes));
-  localStorage.setItem("ln_tasks",JSON.stringify(tasks));
-}
-function classText(){
-  return studentClass==="adult"?t("adult"):"Class "+studentClass;
-}
-function startApp(){
-  name=document.getElementById("studentName").value.trim()||"Learner";
-  lang=document.getElementById("languageSelect").value;
-  studentClass=document.getElementById("classSelect").value;
-  localStorage.setItem("ln_name",name);
-  localStorage.setItem("ln_lang",lang);
-  localStorage.setItem("ln_class",studentClass);
-  document.getElementById("welcome").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  document.getElementById("settingName").value=name;
-  document.getElementById("settingLanguage").value=lang;
-  document.getElementById("settingClass").value=studentClass;
-  applyTranslations();
-  updateStats();
-  renderNotes();renderTasks();
-}
-function applyTranslations(){
-  document.querySelectorAll("[data-t]").forEach(el=>{
-    const key=el.getAttribute("data-t");
-    if(t(key))el.textContent=t(key);
-  });
-  document.getElementById("headerUser").textContent=name;
-  document.getElementById("helloHeading").textContent=t("welcome")+", "+name+"! 👋";
-  document.getElementById("homeSubtitle").textContent=
-    lang==="hi"?"आपकी सीखने की यात्रा यहाँ से शुरू होती है।":
-    lang==="pa"?"ਤੁਹਾਡੀ ਸਿੱਖਣ ਦੀ ਯਾਤਰਾ ਇੱਥੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।":
-    "Your learning journey starts here.";
-  document.getElementById("classValue").textContent=classText();
-  document.getElementById("languageLabel").textContent=t("chooseLanguage");
-  document.getElementById("classLabel").textContent=t("yourClass");
-  document.getElementById("startBtn").textContent=
-    lang==="hi"?"सीखना शुरू करें 🚀":lang==="pa"?"ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰੋ 🚀":"Start Learning 🚀";
-  document.getElementById("welcomeTag").textContent=
-    lang==="hi"?"हर दिन कुछ नया सीखें!":lang==="pa"?"ਹਰ ਰੋਜ਼ ਕੁਝ ਨਵਾਂ ਸਿੱਖੋ!":"Learn something new every day!";
-  document.getElementById("studentName").placeholder=t("yourName");
-  document.getElementById("noteTitle").placeholder=lang==="hi"?"नोट का शीर्षक":lang==="pa"?"ਨੋਟ ਦਾ ਸਿਰਲੇਖ":"Note title";
-  document.getElementById("noteText").placeholder=lang==="hi"?"अपने नोट्स यहाँ लिखें...":lang==="pa"?"ਆਪਣੇ ਨੋਟ ਇੱਥੇ ਲਿਖੋ...":"Write your notes here...";
-  document.getElementById("taskInput").placeholder=lang==="hi"?"क्या पढ़ना चाहते हैं?":lang==="pa"?"ਤੁਸੀਂ ਕੀ ਪੜ੍ਹਨਾ ਚਾਹੁੰਦੇ ਹੋ?":"What do you want to study?";
-  document.getElementById("settingName").placeholder=t("yourName");
-  updateStats();
-}
-function changeLanguage(value){
-  lang=value;
-  localStorage.setItem("ln_lang",lang);
-  applyTranslations();
-  renderNotes();renderTasks();
-}
-function updateStats(){
-  document.getElementById("pointsValue").textContent=points;
-  document.getElementById("levelValue").textContent=Math.floor(points/50)+1;
-  document.getElementById("classValue").textContent=classText();
-}
-function showPage(page,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-  document.getElementById(page).classList.remove("hidden");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
-  if(page==="notes")renderNotes();
-  if(page==="planner")renderTasks();
-}
-function openCategory(category){
-  document.getElementById("categorySelect").value=category;
-  showPage("games");
-}
-
-/* QUESTION BANK */
-const bank=[
-{c:"Maths",d:"Easy",q:"What is 5 + 3?",o:["6","8","9","10"],a:1,e:"5 + 3 = 8."},
-{c:"Maths",d:"Easy",q:"What is 10 - 4?",o:["5","6","7","8"],a:1,e:"10 minus 4 is 6."},
-{c:"Maths",d:"Easy",q:"How many sides does a triangle have?",o:["2","3","4","5"],a:1,e:"A triangle has three sides."},
-{c:"Maths",d:"Easy",q:"What is 6 × 2?",o:["8","10","12","14"],a:2,e:"6 multiplied by 2 is 12."},
-{c:"Maths",d:"Medium",q:"What is 12 × 8?",o:["86","96","88","108"],a:1,e:"12 × 8 = 96."},
-{c:"Maths",d:"Medium",q:"What is the square of 9?",o:["18","72","81","99"],a:2,e:"9 × 9 = 81."},
-{c:"Maths",d:"Medium",q:"What is 25% of 200?",o:["25","40","50","75"],a:2,e:"One quarter of 200 is 50."},
-{c:"Maths",d:"Hard",q:"What is the value of 2³ × 2²?",o:["16","32","64","12"],a:1,e:"2³ × 2² = 2⁵ = 32."},
-{c:"Maths",d:"Hard",q:"What is the sum of angles in a triangle?",o:["90°","180°","270°","360°"],a:1,e:"The interior angles add up to 180°."},
-{c:"Science",d:"Easy",q:"Which planet do we live on?",o:["Mars","Earth","Venus","Jupiter"],a:1,e:"We live on planet Earth."},
-{c:"Science",d:"Easy",q:"Which part of a plant absorbs water?",o:["Flower","Leaf","Root","Fruit"],a:2,e:"Roots absorb water from the soil."},
-{c:"Science",d:"Easy",q:"What do humans need to breathe?",o:["Oxygen","Helium","Smoke","Steam"],a:0,e:"Humans need oxygen for respiration."},
-{c:"Science",d:"Medium",q:"Which organ pumps blood around the body?",o:["Lungs","Heart","Brain","Kidney"],a:1,e:"The heart pumps blood."},
-{c:"Science",d:"Medium",q:"What is the chemical symbol for water?",o:["CO₂","O₂","H₂O","NaCl"],a:2,e:"Water is H₂O."},
-{c:"Science",d:"Medium",q:"Which gas do plants absorb during photosynthesis?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],a:1,e:"Plants absorb carbon dioxide."},
-{c:"Science",d:"Hard",q:"What is the SI unit of force?",o:["Joule","Watt","Newton","Pascal"],a:2,e:"Force is measured in newtons."},
-{c:"Science",d:"Hard",q:"What is the powerhouse of the cell?",o:["Nucleus","Mitochondrion","Ribosome","Cell wall"],a:1,e:"Mitochondria release usable energy for the cell."},
-{c:"Science",d:"Hard",q:"What is the pH of a neutral solution at 25°C?",o:["0","5","7","14"],a:2,e:"A neutral solution has pH 7."},
-{c:"GK",d:"Easy",q:"What is the capital of India?",o:["Mumbai","New Delhi","Jaipur","Chennai"],a:1,e:"New Delhi is the capital of India."},
-{c:"GK",d:"Easy",q:"How many days are there in a week?",o:["5","6","7","8"],a:2,e:"There are seven days in a week."},
-{c:"GK",d:"Easy",q:"Which is the largest ocean?",o:["Indian","Atlantic","Arctic","Pacific"],a:3,e:"The Pacific Ocean is the largest."},
-{c:"GK",d:"Medium",q:"Which is the largest continent?",o:["Africa","Asia","Europe","Australia"],a:1,e:"Asia is the largest continent."},
-{c:"GK",d:"Medium",q:"Who wrote the Indian national anthem?",o:["Rabindranath Tagore","Mahatma Gandhi","Sarojini Naidu","Subhas Chandra Bose"],a:0,e:"Rabindranath Tagore wrote Jana Gana Mana."},
-{c:"GK",d:"Medium",q:"Which is the currency of Japan?",o:["Yuan","Won","Yen","Rupee"],a:2,e:"Japan uses the yen."},
-{c:"GK",d:"Hard",q:"Which is the smallest continent by land area?",o:["Europe","Australia","Antarctica","South America"],a:1,e:"Australia is the smallest continent."},
-{c:"GK",d:"Hard",q:"The United Nations was founded in which year?",o:["1919","1945","1950","1965"],a:1,e:"The UN was founded in 1945."},
-{c:"GK",d:"Hard",q:"Which Indian scientist is known for the Raman Effect?",o:["Homi Bhabha","C. V. Raman","Vikram Sarabhai","A. P. J. Abdul Kalam"],a:1,e:"C. V. Raman discovered the Raman Effect."},
-{c:"English",d:"Easy",q:"What is the plural of 'child'?",o:["Childs","Children","Childes","Childrens"],a:1,e:"The plural of child is children."},
-{c:"English",d:"Easy",q:"Choose the opposite of 'hot'.",o:["Warm","Cold","Bright","Dry"],a:1,e:"The opposite of hot is cold."},
-{c:"English",d:"Medium",q:"Which word is a noun?",o:["Quickly","Beautiful","Happiness","Run"],a:2,e:"Happiness is a noun."},
-{c:"English",d:"Medium",q:"Choose the correct sentence.",o:["She go to school.","She goes to school.","She going school.","She gone school."],a:1,e:"With 'she', use 'goes' in the simple present."},
-{c:"English",d:"Hard",q:"What is a synonym of 'generous'?",o:["Selfish","Giving","Angry","Careless"],a:1,e:"Generous means willing to give or share."},
-{c:"English",d:"Hard",q:"Identify the adjective: 'The bright sun rose.'",o:["The","bright","sun","rose"],a:1,e:"Bright describes the sun, so it is an adjective."}
-];
-
-const spellingWords=[
-{word:"APPLE",hint:"A fruit"},
-{word:"PLANET",hint:"A world in space"},
-{word:"SCIENCE",hint:"A subject about the natural world"},
-{word:"FRIEND",hint:"A person you like and trust"},
-{word:"KNOWLEDGE",hint:"What you learn"},
-{word:"EDUCATION",hint:"The process of learning"}
-];
-const sentences=[
-{words:["Learning","is","fun"],answer:"Learning is fun"},
-{words:["The","sun","is","bright"],answer:"The sun is bright"},
-{words:["We","love","science"],answer:"We love science"},
-{words:["Practice","makes","progress"],answer:"Practice makes progress"}
-];
-
-function getQuestions(){
-  const cat=document.getElementById("categorySelect").value;
-  const diff=document.getElementById("difficultySelect").value;
-  let list=bank.filter(x=>(cat==="All"||x.c===cat)&&x.d===diff);
-  if(!list.length)list=bank.filter(x=>cat==="All"||x.c===cat);
-  return list.sort(()=>Math.random()-.5).slice(0,8);
-}
-function startGame(type){
-  gameType=type;gameIndex=0;gameScore=0;answered=false;
-  document.getElementById("gameArea").classList.remove("hidden");
-  document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
-  document.getElementById("gameTitle").textContent=
-    document.querySelector('[onclick="startGame(\''+type+'\')"]').innerText;
-  document.getElementById("gameFeedback").innerHTML="";
-  document.getElementById("nextBtn").classList.add("hidden");
-
-  if(type==="memory"){startMemory();return;}
-  if(type==="spelling"||type==="sentence"){
-    gameQuestions=type==="spelling"?
-      [...spellingWords].sort(()=>Math.random()-.5).slice(0,5):
-      [...sentences].sort(()=>Math.random()-.5);
-  }else if(type==="truefalse"){
-    gameQuestions=getQuestions().map(q=>({
-      ...q,statement:q.q,truth:Math.random()>.5
-    }));
-  }else{
-    gameQuestions=getQuestions();
-  }
-  if(type==="listen")gameQuestions=gameQuestions.filter(q=>q.c==="English");
-  if(!gameQuestions.length)gameQuestions=getQuestions();
-  showQuestion();
-}
-function showQuestion(){
-  answered=false;
-  document.getElementById("gameFeedback").innerHTML="";
-  document.getElementById("nextBtn").classList.add("hidden");
-  document.getElementById("gameProgress").textContent=
-    "Question "+(gameIndex+1)+" / "+gameQuestions.length+"  •  Score: "+gameScore;
-  const q=gameQuestions[gameIndex];
-  let html="";
-  if(gameType==="spelling"){
-    html='<p class="question">Spell this word:</p><p>'+q.hint+'</p>'+
-    '<input id="spellAnswer" placeholder="Type the word">'+
-    '<button onclick="checkSpelling()">Check</button>';
-  }else if(gameType==="sentence"){
-    html='<p class="question">'+t("sentencePrompt")+'</p><div class="row">';
-    q.words.sort(()=>Math.random()-.5).forEach(w=>{
-      html+='<button class="secondary" onclick="addWord(this)">'+w+'</button>';
-    });
-    html+='</div><p id="builtSentence" class="card"></p>'+
-      '<button onclick="checkSentence()">Check</button>';
-  }else if(gameType==="truefalse"){
-    html='<p class="question">'+q.statement+'</p>';
-    const truth=q.truth;
-    html+='<button class="option" onclick="answerTF(true)">'+(lang==="hi"?"सही":lang==="pa"?"ਸਹੀ":"True")+'</button>'+
-    '<button class="option" onclick="answerTF(false)">'+(lang==="hi"?"गलत":lang==="pa"?"ਗਲਤ":"False")+'</button>';
-    q.expected=truth;
-    if(!truth)q.statement=q.q+" (This statement is false.)";
-  }else if(gameType==="listen"){
-    html='<p class="question">'+t("listenPrompt")+'</p>'+
-    '<button onclick="speakWord()">🔊 '+(lang==="hi"?"शब्द सुनें":"Listen")+'</button>'+
-    '<div id="listenOptions"></div>';
-  }else{
-    html='<p class="question">'+q.q+'</p>';
-    q.o.forEach((opt,i)=>{
-      html+='<button class="option" onclick="answerMC('+i+')">'+opt+'</button>';
-    });
-  }
-  document.getElementById("gameContent").innerHTML=html;
-  if(gameType==="listen")buildListenOptions();
-}
-function answerMC(index){
-  if(answered)return;answered=true;
-  const q=gameQuestions[gameIndex];
-  const buttons=document.querySelectorAll("#gameContent .option");
-  buttons.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===q.a)b.classList.add("correct");
-    if(i===index&&i!==q.a)b.classList.add("wrong");
-  });
-  if(index===q.a){gameScore++;points+=5;saveData();updateStats();feedback(true,q.e);}
-  else feedback(false,t("incorrect")+q.o[q.a]+". "+q.e);
-}
-function answerTF(value){
-  if(answered)return;answered=true;
-  const q=gameQuestions[gameIndex];
-  const correct=q.expected;
-  document.querySelectorAll("#gameContent button").forEach(b=>b.disabled=true);
-  if(value===correct){gameScore++;points+=5;saveData();updateStats();feedback(true,q.e);}
-  else feedback(false,t("incorrect")+(correct?"True. ":"False. ")+q.e);
-}
-function checkSpelling(){
-  if(answered)return;
-  const input=document.getElementById("spellAnswer");
-  const correct=input.value.trim().toUpperCase()===gameQuestions[gameIndex].word;
-  answered=true;
-  input.disabled=true;
-  if(correct){gameScore++;points+=5;saveData();updateStats();feedback(true,t("correct"));}
-  else feedback(false,t("incorrect")+gameQuestions[gameIndex].word);
-}
-let builtWords=[];
-function addWord(btn){
-  builtWords.push(btn.textContent);
-  btn.disabled=true;
-  document.getElementById("builtSentence").textContent=builtWords.join(" ");
-}
-function checkSentence(){
-  if(answered)return;answered=true;
-  const correct=builtWords.join(" ")===gameQuestions[gameIndex].answer;
-  if(correct){gameScore++;points+=5;saveData();updateStats();feedback(true,t("correct"));}
-  else feedback(false,t("incorrect")+gameQuestions[gameIndex].answer);
-}
-function feedback(ok,message){
-  document.getElementById("gameFeedback").innerHTML=
-    '<div class="feedback '+(ok?"good":"bad")+'">'+message+'</div>';
-  document.getElementById("nextBtn").classList.remove("hidden");
-}
-function nextQuestion(){
-  if(gameType==="sentence")builtWords=[];
-  gameIndex++;
-  if(gameIndex>=gameQuestions.length){finishGame();return;}
-  showQuestion();
-}
-function finishGame(){
-  document.getElementById("gameProgress").textContent=t("finished");
-  document.getElementById("gameContent").innerHTML=
-    '<h2>🎉 '+t("gameOver")+'</h2><p>'+t("score")+': '+gameScore+' / '+gameQuestions.length+'</p>'+
-    '<button onclick="startGame(gameType)">'+t("startAgain")+'</button>';
-  document.getElementById("gameFeedback").innerHTML="";
-  document.getElementById("nextBtn").classList.add("hidden");
-}
-function exitGame(){
-  document.getElementById("gameArea").classList.add("hidden");
-}
-
-/* LISTENING GAME */
-function speakWord(){
-  const word=gameQuestions[gameIndex].o[gameQuestions[gameIndex].a];
-  if("speechSynthesis" in window){
-    const utter=new SpeechSynthesisUtterance(word);
-    utter.lang="en-US";speechSynthesis.speak(utter);
-  }else alert("Speech is not supported in this browser.");
-}
-function buildListenOptions(){
-  const q=gameQuestions[gameIndex];
-  let opts=[q.o[q.a],...q.o.filter((x,i)=>i!==q.a).slice(0,3)];
-  opts.sort(()=>Math.random()-.5);
-  document.getElementById("listenOptions").innerHTML=opts.map(x=>
-    '<button class="option" onclick="checkListen(this,\''+x.replace(/'/g,"\\'")+'\')">'+x+'</button>'
-  ).join("");
-}
-function checkListen(btn,value){
-  if(answered)return;answered=true;
-  const q=gameQuestions[gameIndex];
-  document.querySelectorAll("#listenOptions button").forEach(b=>{
-    b.disabled=true;if(b.textContent===q.o[q.a])b.classList.add("correct");
-  });
-  if(value===q.o[q.a]){gameScore++;points+=5;saveData();updateStats();feedback(true,t("correct"));}
-  else feedback(false,t("incorrect")+q.o[q.a]);
-}
-
-/* MEMORY GAME */
-function startMemory(){
-  memoryPairs=0;memorySelected=[];
-  const emojis=["🍎","🚀","🌟","📚"];
-  memoryCards=[...emojis,...emojis].sort(()=>Math.random()-.5);
-  document.getElementById("gameProgress").textContent=t("memoryPrompt");
-  drawMemory();
-}
-function drawMemory(){
-  let html='<div class="memory-grid">';
-  memoryCards.forEach((v,i)=>{
-    const shown=v.open||v.matched;
-    html+='<button class="memory-card '+(shown?"open":"")+'" onclick="flipMemory('+i+')" '+(v.matched?"disabled":"")+'>'+(shown?v.value:"?")+'</button>';
-  });
-  html+='</div><p id="memoryStatus">'+memoryPairs+' / 4</p>';
-  document.getElementById("gameContent").innerHTML=html;
-}
-function flipMemory(i){
-  if(memoryCards[i]&&memoryCards[i].matched)return;
-  if(memorySelected.length>=2)return;
-  if(!memoryCards[i].value){
-    const vals=["🍎","🚀","🌟","📚"];
-    memoryCards[i]={value:memoryCards[i],open:true};
-  }
-  memoryCards[i].open=true;
-  memorySelected.push(i);
-  drawMemory();
-  if(memorySelected.length===2){
-    const [a,b]=memorySelected;
-    if(memoryCards[a].value===memoryCards[b].value){
-      memoryCards[a].matched=true;memoryCards[b].matched=true;
-      memoryPairs++;points+=5;saveData();updateStats();
-      memorySelected=[];
-      drawMemory();
-      if(memoryPairs===4){
-        document.getElementById("gameFeedback").innerHTML='<div class="feedback good">'+t("finished")+'</div>';
-        document.getElementById("gameProgress").textContent=t("score")+": 4 / 4";
-      }
-    }else{
-      setTimeout(()=>{
-        memoryCards[a].open=false;memoryCards[b].open=false;
-        memorySelected=[];drawMemory();
-      },800);
-    }
-  }
-}
-
-/* NOTES */
-function saveNote(){
-  const title=document.getElementById("noteTitle").value.trim();
-  const body=document.getElementById("noteText").value.trim();
-  if(!title&&!body){alert("Please write a note first.");return;}
-  notes.unshift({id:Date.now(),title:title||"Note",body});
-  saveData();renderNotes();
-  document.getElementById("noteTitle").value="";
-  document.getElementById("noteText").value="";
-}
-function renderNotes(){
-  const el=document.getElementById("notesList");
-  if(!notes.length){el.innerHTML='<p>'+t("noNotes")+'</p>';return;}
-  el.innerHTML=notes.map(n=>
-    '<div class="card note-item"><div><b>'+escapeHTML(n.title)+'</b><p>'+escapeHTML(n.body)+'</p></div>'+
-    '<button class="red" onclick="deleteNote('+n.id+')">'+t("delete")+'</button></div>'
-  ).join("");
-}
-function deleteNote(id){
-  notes=notes.filter(n=>n.id!==id);saveData();renderNotes();
-}
-
-/* PLANNER */
-function addTask(){
-  const title=document.getElementById("taskInput").value.trim();
-  const date=document.getElementById("taskDate").value;
-  if(!title){alert("Please enter a task.");return;}
-  tasks.push({id:Date.now(),title,date,done:false});
-  saveData();renderTasks();document.getElementById("taskInput").value="";
-}
-function renderTasks(){
-  const el=document.getElementById("tasksList");
-  if(!tasks.length){el.innerHTML='<p>'+t("noTasks")+'</p>';return;}
-  el.innerHTML=tasks.map(task=>
-    '<div class="task-item '+(task.done?"done":"")+'">'+
-    '<label><input type="checkbox" style="width:auto" '+(task.done?"checked":"")+
-    ' onchange="toggleTask('+task.id+')"> '+escapeHTML(task.title)+
-    (task.date?" <small> • "+task.date+"</small>":"")+'</label>'+
-    '<button class="red" onclick="deleteTask('+task.id+')">'+t("delete")+'</button></div>'
-  ).join("");
-}
-function toggleTask(id){
-  tasks=tasks.map(x=>x.id===id?{...x,done:!x.done}:x);
-  saveData();renderTasks();
-}
-function deleteTask(id){
-  tasks=tasks.filter(x=>x.id!==id);saveData();renderTasks();
-}
-
-/* TOOLS */
-function calculate(){
-  const value=document.getElementById("calcInput").value.trim();
-  const output=document.getElementById("calcResult");
-  if(!/^[0-9+\-*/().%\s]+$/.test(value)){
-    output.textContent="Please enter a valid maths expression.";return;
-  }
-  try{
-    const result=Function('"use strict";return ('+value+')')();
-    output.textContent=Number.isFinite(result)?"Result: "+result:"Invalid calculation";
-  }catch(e){output.textContent="Invalid calculation";}
-}
-function convertUnit(){
-  const n=Number(document.getElementById("convertValue").value);
-  const type=document.getElementById("convertType").value;
-  if(document.getElementById("convertValue").value===""||!Number.isFinite(n)){
-    document.getElementById("convertResult").textContent="Enter a valid number.";return;
-  }
-  const conversions={
-    km:[n*1000,"metres"],m:[n*100,"centimetres"],
-    kg:[n*1000,"grams"],cm:[n/100,"metres"],
-    c:[n*9/5+32,"°F"],f:[(n-32)*5/9,"°C"]
-  };
-  const [v,u]=conversions[type];
-  document.getElementById("convertResult").textContent=
-    "Result: "+Number(v.toFixed(4))+" "+u;
-}
-
-/* KNOWLEDGE HUB */
-const facts={
+const banks={
+Maths:[
+{q:"What is 6 × 2?",o:["10","12","14","16"],a:1,e:"6 multiplied by 2 equals 12."},
+{q:"What is 15 + 8?",o:["21","22","23","24"],a:2,e:"15 + 8 = 23."},
+{q:"What is 30 ÷ 5?",o:["5","6","7","8"],a:1,e:"30 divided by 5 equals 6."},
+{q:"What is 9 × 9?",o:["72","81","90","99"],a:1,e:"9 × 9 = 81."},
+{q:"What is 100 − 45?",o:["45","50","55","65"],a:2,e:"100 − 45 = 55."},
+{q:"What is 7 + 13?",o:["18","19","20","21"],a:2,e:"7 + 13 = 20."}
+],
 Science:[
-"Sunlight takes about 8 minutes to reach Earth.",
-"Water can exist as a solid, liquid and gas.",
-"Plants use photosynthesis to make food.",
-"Earth has one natural satellite: the Moon."
+{q:"Which planet is known as the Red Planet?",o:["Earth","Mars","Venus","Jupiter"],a:1,e:"Mars is known as the Red Planet."},
+{q:"Which gas do plants absorb?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2,e:"Plants absorb carbon dioxide during photosynthesis."},
+{q:"What is the centre of an atom called?",o:["Cell","Nucleus","Shell","Core"],a:1,e:"The centre of an atom is its nucleus."},
+{q:"Which organ pumps blood?",o:["Lungs","Brain","Heart","Kidney"],a:2,e:"The heart pumps blood around the body."}
 ],
-India:[
-"India is in South Asia.",
-"New Delhi is the capital of India.",
-"The Indian national flag has three horizontal colours.",
-"The Constitution of India came into effect on 26 January 1950."
+GK:[
+{q:"What is the capital of India?",o:["Mumbai","New Delhi","Jaipur","Chennai"],a:1,e:"New Delhi is the capital of India."},
+{q:"How many days are in a week?",o:["5","6","7","8"],a:2,e:"There are seven days in a week."},
+{q:"Which is the largest ocean?",o:["Atlantic","Indian","Arctic","Pacific"],a:3,e:"The Pacific Ocean is the largest ocean."},
+{q:"Which animal is called the ship of the desert?",o:["Horse","Camel","Elephant","Lion"],a:1,e:"The camel is called the ship of the desert."}
 ],
-World:[
-"Asia is the largest continent.",
-"The Pacific Ocean is the largest ocean.",
-"Antarctica is the coldest continent.",
-"The equator divides Earth into Northern and Southern Hemispheres."
-],
-Nature:[
-"Trees help absorb carbon dioxide.",
-"Bees help pollinate many flowering plants.",
-"Rainforests support a wide variety of life.",
-"Water is essential for all known forms of life."
+English:[
+{q:"Choose the correct spelling.",o:["Beautifull","Beautiful","Beutiful","Beautifal"],a:1,e:"The correct spelling is Beautiful."},
+{q:"What is the opposite of 'Hot'?",o:["Warm","Cold","Heat","Bright"],a:1,e:"The opposite of hot is cold."},
+{q:"Choose the noun.",o:["Run","Beautiful","Teacher","Quickly"],a:2,e:"Teacher is a noun."},
+{q:"What is the plural of 'Child'?",o:["Childs","Childes","Children","Childrens"],a:2,e:"The plural of child is children."}
 ]
 };
-function showFacts(type){
-  const el=document.getElementById("factsArea");
-  el.classList.remove("hidden");
-  el.innerHTML="<h3>"+type+" Facts</h3><ul>"+
-    facts[type].map(x=>"<li>"+x+"</li>").join("")+"</ul>";
-}
 
-/* SETTINGS */
-function saveSettings(){
-  name=document.getElementById("settingName").value.trim()||"Learner";
-  studentClass=document.getElementById("settingClass").value;
-  lang=document.getElementById("settingLanguage").value;
-  localStorage.setItem("ln_name",name);
-  localStorage.setItem("ln_class",studentClass);
-  localStorage.setItem("ln_lang",lang);
-  applyTranslations();
-  alert(t("saved"));
+function enterApp(){
+name=document.getElementById("userName").value.trim()||"Learner";
+lang=document.getElementById("userLanguage").value;
+userClass=document.getElementById("userClass").value;
+localStorage.setItem("ln_name",name);
+localStorage.setItem("ln_lang",lang);
+localStorage.setItem("ln_class",userClass);
+document.getElementById("welcome").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+loadData();refreshHome();buildGameList();showPage("home");applyLanguage();
 }
-function escapeHTML(str){
-  return String(str).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+function loadData(){
+name=localStorage.getItem("ln_name")||name;
+lang=localStorage.getItem("ln_lang")||lang;
+userClass=localStorage.getItem("ln_class")||userClass;
+points=Number(localStorage.getItem("ln_points")||0);
+gamesPlayed=Number(localStorage.getItem("ln_games")||0);
+try{notes=JSON.parse(localStorage.getItem("ln_notes")||"[]")}catch(e){notes=[]}
+try{tasks=JSON.parse(localStorage.getItem("ln_tasks")||"[]")}catch(e){tasks=[]}
 }
-
-/* LOAD EXISTING USER */
-window.addEventListener("load",()=>{
-  const savedName=localStorage.getItem("ln_name");
-  const savedLang=localStorage.getItem("ln_lang");
-  const savedClass=localStorage.getItem("ln_class");
-  if(savedName){
-    name=savedName;lang=savedLang||"en";studentClass=savedClass||"1";
-    document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("app").classList.remove("hidden");
-    document.getElementById("settingName").value=name;
-    document.getElementById("settingLanguage").value=lang;
-    document.getElementById("settingClass").value=studentClass;
-    document.getElementById("languageSelect").value=lang;
-    document.getElementById("classSelect").value=studentClass;
-    applyTranslations();updateStats();renderNotes();renderTasks();
-  }
+function saveData(){
+localStorage.setItem("ln_points",points);
+localStorage.setItem("ln_games",gamesPlayed);
+localStorage.setItem("ln_notes",JSON.stringify(notes));
+localStorage.setItem("ln_tasks",JSON.stringify(tasks));
+}
+function refreshHome(){
+document.getElementById("headerUser").textContent="👤 "+name;
+document.getElementById("welcomeText").textContent=t("welcome")+" "+name;
+document.getElementById("classText").textContent=userClass==="adult"?"Adult / General Learning":"Class "+userClass;
+document.getElementById("points").textContent=points;
+document.getElementById("level").textContent=Math.floor(points/100)+1;
+document.getElementById("gamesPlayed").textContent=gamesPlayed;
+document.getElementById("xpBar").style.width=(points%100)+"%";
+}
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+if(id==="notes")renderNotes();
+if(id==="planner")renderTasks();
+if(id==="home")refreshHome();
+}
+function applyLanguage(){
+document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.getAttribute("data-"+lang)||el.getAttribute("data-en"));
+refreshHome();
+}
+function changeLanguage(value){lang=value;applyLanguage()}
+function buildGameList(){
+const games=[
+["⚡","Quick Quiz","quiz"],["✔️","True or False","truefalse"],
+["🔤","Spelling Challenge","spelling"],["🎯","Match the Answer","match"],
+["🧠","Memory Cards","memory"],["✍️","Sentence Builder","sentence"],
+["🔥","Rapid Fire","rapid"],["🎧","Listen and Choose","listen"]
+];
+document.getElementById("gameList").innerHTML=games.map(g=>`<button class="tile" onclick="startGame('${g[2]}')"><span>${g[0]}</span>${g[1]}</button>`).join("");
+}
+function getQuestions(){
+let subject=document.getElementById("subject").value;
+let arr=[...banks[subject]];
+return arr.sort(()=>Math.random()-.5);
+}
+function startGame(type){
+gameType=type;gameIndex=0;gameScore=0;answered=false;
+gameQuestions=getQuestions();
+if(type==="truefalse"){
+gameQuestions=gameQuestions.map(q=>{
+let truth=Math.random()>.5;
+let statement;
+if(document.getElementById("subject").value==="Maths"){
+let m=q.q.match(/What is (\d+)\s*([+×x*−-])\s*(\d+)\?/i);
+if(m){
+let a=Number(m[1]),op=m[2],b=Number(m[3]);
+let result=op==="+"?a+b:(op==="−"||op==="-")?a-b:a*b;
+statement=`${a} ${op} ${b} = ${truth?result:result+1}`;
+}else{
+let wrong=(q.a+1)%q.o.length;
+statement=q.q+" Answer: "+q.o[truth?q.a:wrong];
+}
+}else{
+let wrong=(q.a+1)%q.o.length;
+statement=q.q+" Answer: "+q.o[truth?q.a:wrong];
+}
+return {...q,statement,truth};
 });
-</script>
-</body>
-</html>
+}
+if(type==="memory"){startMemory();document.getElementById("gameTitle").textContent="Memory Cards";showPage("gameArea");return}
+document.getElementById("gameTitle").textContent=type==="truefalse"?"True or False":type==="spelling"?"Spelling Challenge":type==="match"?"Match the Answer":type==="sentence"?"Sentence Builder":type==="rapid"?"Rapid Fire":type==="listen"?"Listen and Choose":"Quick Quiz";
+showPage("gameArea");showQuestion();
+}
+function showQuestion(){
+answered=false;
+document.getElementById("gameFeedback").innerHTML="";
+document.getElementById("nextBtn").classList.add("hidden");
+if(gameIndex>=gameQuestions.length){finishGame();return}
+let q=gameQuestions[gameIndex],html="";
+document.getElementById("gameProgress").textContent=`Question ${gameIndex+1} of ${gameQuestions.length} | Score: ${gameScore}`;
+if(gameType==="truefalse"){
+html=`<p class="question">${q.statement}</p><button class="option" onclick="answerTF(true)">${t("true")}</button><button class="option" onclick="answerTF(false)">${t("false")}</button>`;
+}else if(gameType==="spelling"){
+html=`<p>${q.q}</p>`+q.o.map((v,i)=>`<button class="option" onclick="answerChoice(${i})">${v}</button>`).join("");
+}else if(gameType==="match"){
+html=`<p>${q.q}</p>`+q.o.map((v,i)=>`<button class="option" onclick="answerChoice(${i})">${v}</button>`).join("");
+}else if(gameType==="sentence"){
+let words=q.q.replace(/[?]/g,"").split(" ").reverse();
+html=`<p>Arrange the words in the correct order:</p><p>${words.join(" / ")}</p><p>${q.q}</p>`+q.o.map((v,i)=>`<button class="option" onclick="answerChoice(${i})">${v}</button>`).join("");
+}else if(gameType==="listen"){
+html=`<p>🔊 Read the question aloud, then choose:</p><button onclick="speakQuestion()">🔊 Listen</button><p>${q.q}</p>`+q.o.map((v,i)=>`<button class="option" onclick="answerChoice(${i})">${v}</button>`).join("");
+}else{
+html=`<p>${q.q}</p>`+q.o.map((v,i)=>`<button class="option" onclick="answerChoice(${i})">${v}</button>`).join("");
+}
+document.getElementById("gameContent").innerHTML=html;
+}
+function speakQuestion(){
+let q=gameQuestions[gameIndex];
+if("speechSynthesis" in window){let u=new SpeechSynthesisUtterance(q.q);u.lang=lang==="hi"?"hi-IN":lang==="pa"?"pa-IN":"en-IN";speechSynthesis.speak(u)}
+}
+function answerChoice(i){
+if(answered)return;
+answered=true;
+let q=gameQuestions[gameIndex];
+let correct=i===q.a;
+if(correct){gameScore++;points+=5;saveData();refreshHome()}
+document.querySelectorAll("#gameContent button.option").forEach(b=>b.disabled=true);
+feedback(correct,q.e);
+}
+function answerTF(value){
+if(answered)return;
+answered=true;
+const q=gameQuestions[gameIndex];
+const correct=q.truth;
+document.querySelectorAll("#gameContent button").forEach(b=>b.disabled=true);
+if(value===correct){
+gameScore++;points+=5;saveData();refreshHome();
+feedback(true,q.e);
+}else{
+feedback(false,t("incorrect")+(correct?"True. ":"False. ")+q.e);
+}
+}
+function feedback(correct,message){
+document.getElementById("gameFeedback").innerHTML=`<div class="${correct?"good":"bad"}">${correct?t("correct"):t("incorrect")} ${message}</div>`;
+document.getElementById("nextBtn").classList.remove("hidden");
+}
+function nextQuestion(){gameIndex++;showQuestion()}
+function finishGame(){
+gamesPlayed++;saveData();refreshHome();
+document.getElementById("gameContent").innerHTML=`<h3>${t("finished")}</h3><p>Your score: ${gameScore} / ${gameQuestions.length}</p>`;
+document.getElementById("gameFeedback").innerHTML="";
+document.getElementById("nextBtn").classList.add("hidden");
+document.getElementById("gameProgress").textContent="⭐ Great effort!";
+}
+function startMemory(){
+memoryPairs=0;memorySelected=[];
+const emojis=["🍎","🚀","🌟","📚"];
+memoryCards=[...emojis,...emojis].sort(()=>Math.random()-.5).map(value=>({value,open:false,matched:false}));
+document.getElementById("gameProgress").textContent="Find all matching pairs!";
+drawMemory();
+}
+function drawMemory(){
+document.getElementById("gameContent").innerHTML=`<div class="grid">${memoryCards.map((c,i)=>`<button class="tile center" style="font-size:26px" onclick="flipMemory(${i})">${c.open||c.matched?c.value:"❔"}</button>`).join("")}</div>`;
+}
+function flipMemory(i){
+if(memoryCards[i].matched||memoryCards[i].open||memorySelected.length>=2)return;
+memoryCards[i].open=true;memorySelected.push(i);drawMemory();
+if(memorySelected.length===2){
+let [a,b]=memorySelected;
+if(memoryCards[a].value===memoryCards[b].value){
+memoryCards[a].matched=true;memoryCards[b].matched=true;
+memoryPairs++;points+=5;saveData();refreshHome();
+memorySelected=[];drawMemory();
+if(memoryPairs===4){
+gamesPlayed++;saveData();refreshHome();
+document.getElementById("gameFeedback").innerHTML=`<div class="good">${t("finished")} 🎉</div>`;
+document.getElementById("gameProgress").textContent="4 / 4 pairs completed";
+}
+}else{
+setTimeout(()=>{memoryCards[a].open=false;memoryCards[b].open=false;memorySelected=[];drawMemory()},800);
+}
+}
+}
+function saveNote(){
+let title=document.getElementById("noteTitle").value.trim();
+let content=document.getElementById("noteText").value.trim();
+if(!content){alert("Please write something first.");return}
+notes.push({title:title||"My Note",content});
+saveData();document.getElementById("noteTitle").value="";document.getElementById("noteText").value="";renderNotes();
+}
+function renderNotes(){
+document.getElementById("notesList").innerHTML=notes.map((n,i)=>`<div class="card"><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.content)}</p><button onclick="deleteNote(${i})">Delete</button></div>`).join("")||"<p>No notes saved yet.</p>";
+}
+function deleteNote(i){notes.splice(i,1);saveData();renderNotes()}
+function addTask(){
+let task=document.getElementById("taskInput").value.trim();
+if(!task)return;
+tasks.push({task,date:document.getElementById("taskDate").value,done:false});
+saveData();document.getElementById("task
